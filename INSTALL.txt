@@ -10,7 +10,6 @@ INSTALL
    lua.module = "CalcioM_HumanAI.lua"
    lua.module = "CalcioM_DefensiveAI.lua"
    lua.module = "CalcioM_KeeperAI.lua"
-   lua.module = "CalcioM_BallFeel.lua"
    lua.module = "CalcioM_FluidMotion.lua"
    lua.module = "calciom_pass_schuss.lua"      (Passes and Shots)
 

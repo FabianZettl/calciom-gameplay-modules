@@ -6,14 +6,13 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| HumanAI | 2.8 | Passing, shooting, decisions and runs of the AI, with human mistakes |
-| DefensiveAI | 2.4 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
+| HumanAI | 2.9 | Passing, shooting, decisions and runs of the AI, with human mistakes |
+| DefensiveAI | 2.6 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
 | KeeperAI | 1.8 | Both goalkeepers live by their real attributes |
 | Passes and Shots | 2.9 | Trivela, driven passes, chips and power shots on their own buttons |
-| Ball Feel | 1.0 | Skilled players start a dribble slightly sooner after a first touch |
 | Fluid Motion | 0.1 | Softer changes between running motions without the ball |
 
-**Early versions:** all modules pass offline tests against the game code, but HumanAI 2.8, DefensiveAI 2.4 and Passes and Shots 2.9 have not been played in a real match yet. The [changelog](CHANGELOG.md) has the test status of every module.
+**Early versions:** all modules pass offline tests against the game code, but HumanAI 2.9, DefensiveAI 2.6 and Passes and Shots 2.9 have not been played in a real match yet. The [changelog](CHANGELOG.md) has the test status of every module.
 
 ## Requirements
 
@@ -45,7 +44,6 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 ## Your own team
 
 - The aim and power of your passes and shots stay yours. Passes and Shots changes pace, height or curve only on the buttons below, and gives the finesse shot more curve.
-- Ball Feel only shortens the wait after a first touch of the player you control.
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
 - KeeperAI treats your goalkeeper like the opponent's.
 - DefensiveAI does not change how your team defends. Its referee rules (derbies, second yellow) count for both teams. `light_contact`, off by default, counts for all players, also the one you control.

@@ -9,7 +9,6 @@ modules="CalcioM_HumanAI|HumanAI
 CalcioM_DefensiveAI|DefensiveAI
 CalcioM_KeeperAI|KeeperAI
 calciom_pass_schuss|Passes and Shots
-CalcioM_BallFeel|Ball Feel
 CalcioM_FluidMotion|Fluid Motion"
 
 # .lua and .ini each, plus the derby list

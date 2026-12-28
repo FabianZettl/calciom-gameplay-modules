@@ -4,8 +4,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## HumanAI
 
-*Test status: 2.8 is tested offline only. 2.7 ran in one full match without a crash.*
+*Test status: 2.8 and 2.9 are tested offline only. 2.7 ran in one full match without a crash.*
 
+- **2.9** The AI looks for one on ones when there is space and nobody covers. Before, it practically never did. Classic dribblers, wingers who cut inside, sprinters and technicians each do it their own way, poor dribblers pass. New switch: `one_on_ones`.
 - **2.8** Good finishers take good shooting positions more often. When behind, teams about as strong as yours play bolder in steps from minute 60, 70 and 80. Fixed: looking up, shielding and carrying the ball were chosen but never carried out. Fixed: team strength could jump during a match and made the AI less accurate than intended. New switch: `attacking_intent`.
 - **2.7** After winning the ball quick players start runs, three at most, while centre-backs and holding midfielders stay. Good passers try the quick ball, playmakers under pressure calm things down. New switch: `transition`.
 - **2.6** Centre-backs carry the ball forward less often without cover. Number tens drift away more often when the winger comes inside. Your team-mates off the ball always read the situation fully.
@@ -15,8 +16,10 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## DefensiveAI
 
-*Test status: 2.4 is tested offline only. 2.3 ran in one full match without a crash.*
+*Test status: 2.4 to 2.6 are tested offline only. 2.3 ran in one full match without a crash.*
 
+- **2.6** Fixed: chasing the ball after losing it (from 2.2) hardly ever happened. Now the nearest midfielder or forward may chase it for up to 4 seconds, never more than one.
+- **2.5** One on one, defenders stand side-on, close the middle and the strong foot and wait for a heavy touch. They roughly remember where an opponent usually goes. New switch: `one_on_one_defending`.
 - **2.4** When behind, teams about as strong as yours move up and mark tighter in steps from minute 60, 70 and 80. When leading late, the AI drops deeper. Derbies are tougher and the referee lets light fouls go, pairs are in `CalcioM_Derbies.txt`. A second yellow needs a clearly harder foul, for both teams. AI players on a yellow card avoid contact. Fixed: team strength could jump during a match. New switches: `derby`, `derby_referee`, `chase_the_game`, `booked_careful`, `second_yellow`, `light_contact` (off by default).
 - **2.3** Fouls with a reason: last man, tactical and out of frustration, never in a penalty area and never on a yellow card. Duels depend on the player's build. New switches: `last_man_foul`, `tactical_foul`, `frustration`, `body_use`.
 - **2.2** Counter-pressing and dropping back after losing the ball, midfielders press by type. New switches: `transition`, `midfield_pressing`.
@@ -41,12 +44,6 @@ Every module has its own version. "Tested offline" means: checked against the ga
 - **2.7** Power shots are struck with the instep, more trivela kicks have an outside-of-the-foot animation.
 - **2.6** Trivelas swing out and bend back onto your line. Settings, overlay and log are in English, so old setting names no longer work.
 - **2.4** Trivelas arrive on the line you aimed at.
-
-## Ball Feel
-
-*Test status: runs in matches, but has shown no effect so far.*
-
-- **1.0** First version.
 
 ## Fluid Motion
 
