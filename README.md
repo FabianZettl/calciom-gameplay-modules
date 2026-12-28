@@ -19,7 +19,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 - SP Football Life 2027, version 1.2 (27.1.2)
 - Sider 7.4.1
 
-If your game version does not match, the modules change nothing and say so in `sider.log`. The exe is never modified. Do not combine them with other modules that change passes, shots, AI defending or goalkeepers.
+If your game version does not match, the modules change nothing and say so in `sider.log`. The exe is never modified. The long blocks of hex in the `.lua` files are our own compiled code, loaded into memory while the game runs. Its C source is not in this repository yet. Do not combine them with other modules that change passes, shots, AI defending or goalkeepers.
 
 ## Installation
 
