@@ -1,0 +1,55 @@
+# Changelog
+
+Every module has its own version. "Tested offline" means: checked against the game code, not in a match.
+
+## HumanAI
+
+*Test status: 2.8 is tested offline only. 2.7 ran in one full match without a crash.*
+
+- **2.8** Good finishers take good shooting positions more often. When behind, teams about as strong as yours play bolder in steps from minute 60, 70 and 80. Fixed: looking up, shielding and carrying the ball were chosen but never carried out. Fixed: team strength could jump during a match and made the AI less accurate than intended. New switch: `attacking_intent`.
+- **2.7** After winning the ball quick players start runs, three at most, while centre-backs and holding midfielders stay. Good passers try the quick ball, playmakers under pressure calm things down. New switch: `transition`.
+- **2.6** Centre-backs carry the ball forward less often without cover. Number tens drift away more often when the winger comes inside. Your team-mates off the ball always read the situation fully.
+- **2.5** Full-backs decide between overlapping, moving inside and staying back. Number tens react to the striker. New switches: `full_back_movement`, `number_ten_movement`.
+- **2.4** Wingers cut inside or stay wide, holding and central midfielders balance each other. New switches: `winger_movement`, `midfield_balance`.
+- **2.3** Fixed a fault that could crash the game. Strikers vary between running deep and dropping off. New switch: `striker_movement`.
+
+## DefensiveAI
+
+*Test status: 2.4 is tested offline only. 2.3 ran in one full match without a crash.*
+
+- **2.4** When behind, teams about as strong as yours move up and mark tighter in steps from minute 60, 70 and 80. When leading late, the AI drops deeper. Derbies are tougher and the referee lets light fouls go, pairs are in `CalcioM_Derbies.txt`. A second yellow needs a clearly harder foul, for both teams. AI players on a yellow card avoid contact. Fixed: team strength could jump during a match. New switches: `derby`, `derby_referee`, `chase_the_game`, `booked_careful`, `second_yellow`, `light_contact` (off by default).
+- **2.3** Fouls with a reason: last man, tactical and out of frustration, never in a penalty area and never on a yellow card. Duels depend on the player's build. New switches: `last_man_foul`, `tactical_foul`, `frustration`, `body_use`.
+- **2.2** Counter-pressing and dropping back after losing the ball, midfielders press by type. New switches: `transition`, `midfield_pressing`.
+- **2.1** Holding midfielders fill in, the far full-back tucks in, number tens defend by type. New switch: `team_shape`.
+- **2.0** Centre-backs play as a pair: one steps out, one covers. New switch: `centre_backs`.
+- **1.9** Fixed the crash when an AI player received a pass. Defenders now recognise your skill moves and fake shots.
+
+## KeeperAI
+
+*Test status: runs in matches. The positioning errors of weak keepers have shown no effect in a match so far.*
+
+- **1.8** Fixed a wrong note in `sider.log` after a normal exit. The goalkeepers behave as before.
+- **1.7** Fixed a fault that could crash the game.
+
+## Passes and Shots
+
+*Test status: 2.9 is tested offline only. 2.8.1 ran in one full match without a crash.*
+
+- **2.9** Trivelas, curled balls and finesse shots bend more for players with a high curl rating: nothing up to 70, full bonus of 25 % from 92. The target stays the same. The AI gets the same bonus. More power shots have an instep animation. New setting: `curl_bonus`.
+- **2.8.1** Fixed a wrong note in `sider.log` after a normal exit. Passes and shots behave as before.
+- **2.8** The AI opponent can use trivelas, driven passes, driven through balls, chips and power shots. New settings: `ai_...`.
+- **2.7** Power shots are struck with the instep, more trivela kicks have an outside-of-the-foot animation.
+- **2.6** Trivelas swing out and bend back onto your line. Settings, overlay and log are in English, so old setting names no longer work.
+- **2.4** Trivelas arrive on the line you aimed at.
+
+## Ball Feel
+
+*Test status: runs in matches, but has shown no effect so far.*
+
+- **1.0** First version.
+
+## Fluid Motion
+
+*Test status: early test version, its look is not confirmed.*
+
+- **0.1** First test version.

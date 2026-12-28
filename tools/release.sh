@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Checks the repo and builds dist/: one ZIP per module and one with all of them. Usage: tools/release.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+fail() { echo "FAIL: $*" >&2; exit 1; }
+
+# file stem | name in README and CHANGELOG
+modules="CalcioM_HumanAI|HumanAI
+CalcioM_DefensiveAI|DefensiveAI
+CalcioM_KeeperAI|KeeperAI
+calciom_pass_schuss|Passes and Shots
+CalcioM_BallFeel|Ball Feel
+CalcioM_FluidMotion|Fluid Motion"
+
+# .lua and .ini each, plus the derby list
+[ "$(ls modules | wc -l)" = "$(($(wc -l <<<"$modules") * 2 + 1))" ] || fail "modules/ holds a missing or unknown file"
+if grep -rnE '/home/|/mnt/|[A-Za-z]:\\Users|[[:alnum:]._]+@[[:alnum:]-]+\.[a-z]' modules README.md CHANGELOG.md INSTALL.txt; then fail "private path or address"; fi
+
+rm -rf dist; mkdir dist
+while IFS='|' read -r stem name; do
+  [ -f "modules/$stem.lua" ] && [ -f "modules/$stem.ini" ] || fail "$stem: .lua or .ini missing"
+  luajit -bl "modules/$stem.lua" >/dev/null || fail "$stem: syntax"
+  v=$(sed -nE 's/^local m = \{ version = "([^"]+)".*/\1/p' "modules/$stem.lua")
+  [ -n "$v" ] || fail "$stem: no version"
+  grep -qF "| $name | $v |" README.md || fail "$name: README does not say $v"
+  first=$(awk -v h="## $name" '$0 == h { on = 1; next } on && /^- \*\*/ { print; exit }' CHANGELOG.md)
+  [[ $first == "- **$v** "* ]] || fail "$name: newest CHANGELOG entry is not $v"
+  grep -qF "lua.module = \"$stem.lua\"" INSTALL.txt || fail "$name: missing in INSTALL.txt"
+  extra=(); [ "$stem" != CalcioM_DefensiveAI ] || extra=(modules/CalcioM_Derbies.txt)
+  zip -q "dist/CalcioM_${name// /_}_$v.zip" INSTALL.txt LICENSE "modules/$stem.lua" "modules/$stem.ini" "${extra[@]}"
+done <<<"$modules"
+zip -qr dist/CalcioM_Gameplay_Modules.zip INSTALL.txt CHANGELOG.md LICENSE modules
+ls -l dist
