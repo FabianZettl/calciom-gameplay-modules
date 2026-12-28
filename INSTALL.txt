@@ -10,10 +10,14 @@ INSTALL
    lua.module = "CalcioM_HumanAI.lua"
    lua.module = "CalcioM_DefensiveAI.lua"
    lua.module = "CalcioM_KeeperAI.lua"
+   lua.module = "CalcioM_Dribbling.lua"        (every part is off, switch it on in CalcioM_Dribbling.ini)
    lua.module = "CalcioM_FluidMotion.lua"
    lua.module = "calciom_pass_schuss.lua"      (Passes and Shots)
 
 5. Start Sider and the game. In the Sider overlay (space bar by default) each module has its own page and shows ON.
+
+Load every module only once. Remove older copies under another name (calciom_ki_mensch.lua, calciom_ki_abwehr.lua, calciom_torwart.lua)
+from sider.ini, because they change the same places in the game.
 
 UPDATE
 Close the game and Sider and replace the .lua files and CalcioM_Derbies.txt (keep your own lines). You can keep your .ini files: new settings then use their default values.
