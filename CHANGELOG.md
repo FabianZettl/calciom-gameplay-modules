@@ -36,8 +36,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passes and Shots
 
-*Test status: 2.9 ran in one full match without a crash. The extra curve worked. The outside-of-the-foot animation is still missing on some trivelas.*
+*Test status: 2.10 passed all offline tests and one full match without errors. The trivela cross (LT+B) does not always come out yet, and some trivelas have no outside-of-the-foot animation.*
 
+- **2.10** Driven passes, chips, trivelas, curled balls and high through balls depend on the passer: clean from a rating of about 85, below that sometimes too hard, too soft or with too much or too little curve (at most 12 % power and 25 % curve). Pressure, the weak foot and fatigue make it harder. The direction is never turned. Low trivela passes are 11 % softer. Normal passes and all shots are not changed. New settings: `trivela_pass_power`, `skill_own_team`, `skill_ai`.
 - **2.9** Trivelas, curled balls and finesse shots bend more for players with a high curl rating: nothing up to 70, full bonus of 25 % from 92. The target stays the same. The AI gets the same bonus. More power shots have an instep animation. New setting: `curl_bonus`.
 - **2.8.1** Fixed a wrong note in `sider.log` after a normal exit. Passes and shots behave as before.
 - **2.8** The AI opponent can use trivelas, driven passes, driven through balls, chips and power shots. New settings: `ai_...`.

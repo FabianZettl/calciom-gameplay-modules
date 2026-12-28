@@ -9,7 +9,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 | HumanAI | 2.9 | Passing, shooting, decisions and runs of the AI, with human mistakes |
 | DefensiveAI | 2.6 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
 | KeeperAI | 1.8 | Both goalkeepers live by their real attributes |
-| Passes and Shots | 2.9 | Trivela, driven passes, chips and power shots on their own buttons |
+| Passes and Shots | 2.10 | Trivela, driven passes, chips and power shots on their own buttons |
 | Fluid Motion | 0.1 | Softer changes between running motions without the ball |
 
 **Early versions:** the current versions of HumanAI, DefensiveAI and Passes and Shots have run in one full match without a crash. Some behaviour hardly showed up there or is not confirmed yet. The [changelog](CHANGELOG.md) has the test status of every module.
@@ -43,7 +43,7 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 
 ## Your own team
 
-- The aim and power of your passes and shots stay yours. Passes and Shots changes pace, height or curve only on the buttons below, and gives the finesse shot more curve.
+- Your aim is never changed, and normal passes and shots keep your power. Passes and Shots changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
 - KeeperAI treats your goalkeeper like the opponent's.
 - DefensiveAI does not change how your team defends. Its referee rules (derbies, second yellow) count for both teams. `light_contact`, off by default, counts for all players, also the one you control.
