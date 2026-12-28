@@ -12,7 +12,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 | Passes and Shots | 2.9 | Trivela, driven passes, chips and power shots on their own buttons |
 | Fluid Motion | 0.1 | Softer changes between running motions without the ball |
 
-**Early versions:** all modules pass offline tests against the game code, but HumanAI 2.9, DefensiveAI 2.6 and Passes and Shots 2.9 have not been played in a real match yet. The [changelog](CHANGELOG.md) has the test status of every module.
+**Early versions:** the current versions of HumanAI, DefensiveAI and Passes and Shots have run in one full match without a crash. Some behaviour hardly showed up there or is not confirmed yet. The [changelog](CHANGELOG.md) has the test status of every module.
 
 ## Requirements
 

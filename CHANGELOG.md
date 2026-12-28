@@ -4,7 +4,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## HumanAI
 
-*Test status: 2.8 and 2.9 are tested offline only. 2.7 ran in one full match without a crash.*
+*Test status: 2.9 ran in one full match without a crash. Shielding and passes behind the defence worked. One on ones were still rare, and AI shots and first-time passes hardly showed up. Playing bolder when behind is not confirmed yet.*
 
 - **2.9** The AI looks for one on ones when there is space and nobody covers. Before, it practically never did. Classic dribblers, wingers who cut inside, sprinters and technicians each do it their own way, poor dribblers pass. New switch: `one_on_ones`.
 - **2.8** Good finishers take good shooting positions more often. When behind, teams about as strong as yours play bolder in steps from minute 60, 70 and 80. Fixed: looking up, shielding and carrying the ball were chosen but never carried out. Fixed: team strength could jump during a match and made the AI less accurate than intended. New switch: `attacking_intent`.
@@ -16,7 +16,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## DefensiveAI
 
-*Test status: 2.4 to 2.6 are tested offline only. 2.3 ran in one full match without a crash.*
+*Test status: 2.6 ran in one full match without a crash. Chasing the ball after losing it, steering attackers outside and `light_contact` worked. The referee gave no foul and no card in that match, which is too lenient. Chasing the game when behind is not confirmed yet.*
 
 - **2.6** Fixed: chasing the ball after losing it (from 2.2) hardly ever happened. Now the nearest midfielder or forward may chase it for up to 4 seconds, never more than one.
 - **2.5** One on one, defenders stand side-on, close the middle and the strong foot and wait for a heavy touch. They roughly remember where an opponent usually goes. New switch: `one_on_one_defending`.
@@ -36,7 +36,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passes and Shots
 
-*Test status: 2.9 is tested offline only. 2.8.1 ran in one full match without a crash.*
+*Test status: 2.9 ran in one full match without a crash. The extra curve worked. The outside-of-the-foot animation is still missing on some trivelas.*
 
 - **2.9** Trivelas, curled balls and finesse shots bend more for players with a high curl rating: nothing up to 70, full bonus of 25 % from 92. The target stays the same. The AI gets the same bonus. More power shots have an instep animation. New setting: `curl_bonus`.
 - **2.8.1** Fixed a wrong note in `sider.log` after a normal exit. Passes and shots behave as before.
