@@ -71,7 +71,7 @@ Default layout. A double tap is the same button again within about a third of a 
 
 ## Feedback
 
-Tell us your difficulty level and what felt wrong, here as an issue or on the [CalcioM Discord](https://discord.gg/UcPWyG4cTc). If the game crashed, attach `sider.log`.
+Tell us your difficulty level and what felt wrong, here as an issue or in `#real-football-intelligence` on the [CalcioM Discord](https://discord.gg/UcPWyG4cTc). If the game crashed, attach `sider.log`.
 
 ## Licence
 
