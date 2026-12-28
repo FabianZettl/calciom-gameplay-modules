@@ -16,7 +16,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## DefensiveAI
 
-*Test status: 2.6 ran in one full match without a crash. Chasing the ball after losing it, steering attackers outside and `light_contact` worked. The referee gave no foul and no card in that match, which is too lenient. Chasing the game when behind is not confirmed yet.*
+*Test status: 2.6 ran in one full match without a crash. Chasing the ball after losing it, steering attackers outside and `light_contact` worked. The referee gave no foul and no card in that match, which is too lenient. Chasing the game when behind, last-man fouls, frustration fouls and derbies are not confirmed yet.*
 
 - **2.6** Fixed: chasing the ball after losing it (from 2.2) hardly ever happened. Now the nearest midfielder or forward may chase it for up to 4 seconds, never more than one.
 - **2.5** One on one, defenders stand side-on, close the middle and the strong foot and wait for a heavy touch. They roughly remember where an opponent usually goes. New switch: `one_on_one_defending`.
