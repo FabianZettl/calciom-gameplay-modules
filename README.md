@@ -1,5 +1,7 @@
 # CalcioM Real Football Intelligence
 
+![Real Football Intelligence 2.0: Football AI, Passing, Shooting & Set Pieces, Movement & Control](docs/real-football-intelligence-2.0.png)
+
 The gameplay suite for **SP Football Life 2027**, made for **Full Manual players**. Three Lua modules make the AI play more like humans and give you more ways to strike the ball. No boosted ratings, no extra speed, no aiming help.
 
 They work on their own. You do not need the [CalcioM manager](https://github.com/FabianZettl/calciom) for them.
