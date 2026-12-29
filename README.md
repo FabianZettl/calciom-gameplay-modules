@@ -2,21 +2,21 @@
 
 ![Real Football Intelligence 2.0: Football AI, Passing, Shooting & Set Pieces, Movement & Control](docs/real-football-intelligence-2.0.png)
 
-The gameplay suite for **SP Football Life 2027**, made for **Full Manual players**. Three Lua modules make the AI play more like humans and give you more ways to strike the ball. No boosted ratings, no extra speed, no aiming help.
+The gameplay suite for **SP Football Life 2027**, made for **Full Manual players**. Three Lua modules make the AI play more like humans and give you more ways to strike the ball. Our modules do not raise the AI's ratings or speed. No aiming help.
 
 They work on their own. You do not need the [CalcioM manager](https://github.com/FabianZettl/calciom) for them.
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.0.1 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings |
-| Movement & Control | 1.0.1 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball. Pace gaps, close control, LT feints and the right stick switch are **off by default** |
-| Passing, Shooting & Set Pieces | 2.25 | Trivelas, driven passes, chips, power shots and free kicks from four positions, on their own buttons. Before: Passes and Shots |
+| Football AI | 1.0.2 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings |
+| Movement & Control | 1.0.2 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
+| Passing, Shooting & Set Pieces | 2.26 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
 **Coming from 1.x?** Seven modules are now three, so you have to change `sider.ini`. [INSTALL.txt](INSTALL.txt) has the steps, your old settings are taken over.
 
-**Test status:** free kicks were tested in training with 28 shots. A full match with the three merged modules has not been tested yet. The [changelog](CHANGELOG.md) has the test status of every module.
+**Keeping your old `.ini` files?** Your values stay, so newer functions stay off. [INSTALL.txt](INSTALL.txt) lists the lines to turn them on.
 
-**Known issue:** from far inside and from the outside the curve of free kicks is still missing. They fly like normal shots and can hit the wall more often. A fix is coming.
+**Test status:** free kicks were tested in training with 28 shots. A full match with the three merged modules has not been tested yet, and most functions that are on since 2.0.1 are not confirmed in a match. Each one has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
 **Player types:** they are set in CalcioM. Without them everybody plays by attributes and playing style.
 
@@ -45,14 +45,17 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | Second yellow cards as in the original | `second_yellow = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
 | Your own derbies | Add a line to `CalcioM_Derbies.txt` |
 | No special passes and shots by the AI | `ai_techniques = 0` in `calciom_pass_schuss.ini` |
-| Real pace gaps, close control or LT feints | Set the part to 1 in `CalcioM_MovementControl.ini`, section `[Dribbling]` |
-| Knuckleball power shots | `knuckleball = 1` in `calciom_pass_schuss.ini` |
+| Pace, close control or LT feints as in the original | Set the part to 0 in `CalcioM_MovementControl.ini`, section `[Dribbling]` |
+| No knuckleball power shots | `knuckleball = 0` in `calciom_pass_schuss.ini` |
 | Keepers stay closer to their line | `sweeper = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
-| Switch players with the right stick | `direct_stick = 1` in `CalcioM_MovementControl.ini`, section `[PlayerSwitch]` |
+| Right stick switch as in the original | `direct_stick = 0` in `CalcioM_MovementControl.ini`, section `[PlayerSwitch]` |
 | Other buttons for the special passes and shots | The `key_` lines in `calciom_pass_schuss.ini` |
 | Free kicks as in the original | `own_free_kick_position = 0`, `own_free_kicks = 0`, `own_under_the_wall = 0` in `calciom_pass_schuss.ini` |
-| Positions for penalties and corners | `own_penalty_position = 1`, `own_corner_position = 1` in `calciom_pass_schuss.ini` |
-| Walls that jump around the kick | `wall_jumps_earlier = 1` in `calciom_pass_schuss.ini` |
+| The game's own crosses on RT+B and LB+B | `curled_cross = 0`, `early_cross = 0` in `calciom_pass_schuss.ini` |
+| Penalties and corners as in the original | `own_penalty_position = 0`, `own_corner_position = 0`, `own_corners = 0` in `calciom_pass_schuss.ini` |
+| Walls jump as in the original | `wall_jumps_earlier = 0` in `calciom_pass_schuss.ini` |
+| Body duels as in the original | `duel_values = 0`, `light_contact = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
+| Keepers stay in for high crosses | `claim_crosses = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
 | Keepers do not read one on ones | `read_one_on_ones = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
 | A module or one part of it off | `enabled = 0` in its ini or section |
 
@@ -60,10 +63,10 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 
 - Your aim is never changed, and normal passes and shots keep your power. Passing, Shooting & Set Pieces changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
-- Player Switch changes only who you select with the right stick, and only with `direct_stick = 1`.
+- Player Switch changes only who you select with the right stick.
 - KeeperAI treats your goalkeeper like the opponent's. Only the build-up play (`distribution`) is for the AI opponent alone.
-- Dribbling uses the same formulas for both teams, also for the player you control. Slower players get slower, nobody gets faster than in the original.
-- DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), and clearances go wide (`clearance_direction`). Its referee rules (derbies, second yellow) count for both teams. `light_contact` and `duel_values`, both off by default, count for all players, also the one you control.
+- Dribbling uses the same formulas for both teams, also for the player you control. Slower players get slower, nobody gets faster than in the original. With LT held, a good dribbler may feint by himself when an opponent attacks. Your passes and shots on LT come first (`lt_feints = 0` turns it off).
+- DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), and clearances go wide (`clearance_direction`). Its referee rules (derbies, second yellow) count for both teams. `light_contact` and `duel_values` count for all players, also the one you control.
 
 ## Buttons
 
@@ -75,6 +78,8 @@ Default layout, every technique has its own `key_` line in the ini. A double tap
 | Low chip pass | A, A | Cross, Cross |
 | Trivela pass | LT+A | L2+Cross |
 | Trivela cross | LT+B | L2+Circle |
+| Curled cross | RT+B | R2+Circle |
+| Early cross | LB+B | L1+Circle |
 | Driven through ball | LT+Y | L2+Triangle |
 | Chip into space | Y, Y | Triangle, Triangle |
 | Curled ball | LT+RT+Y | L2+R2+Triangle |
@@ -86,14 +91,18 @@ Default layout, every technique has its own `key_` line in the ini. A double tap
 | Power shot or power header | LT+RT+X | L2+R2+Square |
 | Low power shot | LT+RT+X, X | L2+R2+Square, Square |
 
-Free kicks: hold LT and tap RB or LB (L2, then R1 or L1) while you aim to change the position, let go of LT, then shoot.
+Free kicks, penalties and corners: hold LT and tap RB or LB (L2, then R1 or L1) while you aim to change the position, let go of LT, then shoot.
 
-| Free kick | Xbox | PlayStation |
+| Set piece | Xbox | PlayStation |
 |---|---|---|
-| Laces | LT+RT+X | L2+R2+Square |
-| Topspin | RB+X | R1+Square |
-| Knuckleball | LT+X | L2+Square |
-| Low under the wall (experimental) | RT+RB+X | R2+R1+Square |
+| Free kick: laces | LT+RT+X | L2+R2+Square |
+| Free kick: topspin | RB+X | R1+Square |
+| Free kick: knuckleball | LT+X | L2+Square |
+| Free kick: low under the wall (experimental) | RT+RB+X | R2+R1+Square |
+| Free kick: outside of the foot (hold LT and RB) | LT+RB+X | L2+R1+Square |
+| Corner: driven | LB+B | L1+Circle |
+| Corner: high | RB+B | R1+Circle |
+| Corner: more curve | RT+B | R2+Circle |
 
 ## Feedback
 

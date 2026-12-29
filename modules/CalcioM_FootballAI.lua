@@ -1,6 +1,6 @@
--- CalcioM Football AI 1.0.1: HumanAI 2.31, DefensiveAI 2.21, KeeperAI 2.8 in one file. Each part works on its own: if one cannot start, the others go on.
+-- CalcioM Football AI 1.0.2: HumanAI 2.31, DefensiveAI 2.21, KeeperAI 2.8 in one file. Each part works on its own: if one cannot start, the others go on.
 -- Generated, change the parts instead.
-local m = { version = "1.0.1" }
+local m = { version = "1.0.2" }
 local TAG, INI = "CalcioM Football AI: ", "CalcioM_FootballAI.ini"
 local parts, running = {}, nil        -- running = the part that is being started
 

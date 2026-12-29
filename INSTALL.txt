@@ -1,6 +1,10 @@
 CalcioM Real Football Intelligence
 For SP Football Life 2027 (27.1.2), Sider 7.4.1
 
+UPDATE FROM 2.0.0
+Close the game and Sider and replace the .lua and .json files in SiderAddons\modules. The lines in sider.ini stay as they are.
+Take the new .ini files too to have everything on, or keep yours and see KEEPING YOUR OLD INI FILES below.
+
 UPDATE FROM 1.x (seven single modules)
 Seven modules are now three, so sider.ini has to change.
 1. Close the game and Sider. Make a copy of SiderAddons\sider.ini.
@@ -17,10 +21,54 @@ Seven modules are now three, so sider.ini has to change.
 
    and add the first two lines from NEW INSTALL. The line of calciom_pass_schuss.lua stays.
 4. Start the game once. Your old settings are copied into the new files. After that you can delete the six old modules.
-If you keep your calciom_pass_schuss.ini, add these lines for the new free kicks:
-   own_free_kick_position = 1
-   own_free_kicks = 1
-   own_under_the_wall = 1
+Your old values stay, so newer functions stay off. See KEEPING YOUR OLD INI FILES below.
+
+KEEPING YOUR OLD INI FILES
+To turn the newer functions on, set these lines to 1 and add the ones that are missing. New installs have them on.
+
+   calciom_pass_schuss.ini
+      own_free_kick_position = 1
+      own_free_kicks = 1
+      own_under_the_wall = 1
+      wall_jumps_earlier = 1
+      own_outside_free_kick = 1
+      own_penalty_position = 1
+      own_corner_position = 1
+      own_corners = 1
+      curled_cross = 1
+      early_cross = 1
+      knuckleball = 1
+      ai_knuckleball = 1
+      ai_free_kicks = 1
+      ai_free_kick_lob = 1
+      ai_free_kick_around_the_wall = 1
+      ai_under_the_wall = 1
+      ai_outside_free_kick = 1
+      ai_free_kick_position = 1
+      ai_penalty_position = 1
+      ai_corners = 1
+      ai_corner_position = 1
+
+   CalcioM_FootballAI.ini
+      [DefensiveAI]
+      duel_values = 1
+      light_contact = 1
+      pressing_moments = 1
+      [KeeperAI]
+      easy_catches = 1
+      claim_crosses = 1
+
+   CalcioM_MovementControl.ini
+      [Dribbling]
+      pace = 1
+      acceleration = 1
+      true_form = 1
+      close_control = 1
+      lt_feints = 1
+      [FluidMotion]
+      play_on = 1
+      [PlayerSwitch]
+      direct_stick = 1
 
 NEW INSTALL
 1. Close the game and Sider. Make a copy of SiderAddons\sider.ini.

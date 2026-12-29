@@ -1,6 +1,6 @@
--- CalcioM Movement & Control 1.0.1: Dribbling 0.2, FluidMotion 0.3, PlayerSwitch 0.2 in one file. Each part works on its own: if one cannot start, the others go on.
+-- CalcioM Movement & Control 1.0.2: Dribbling 0.2, FluidMotion 0.3, PlayerSwitch 0.2 in one file. Each part works on its own: if one cannot start, the others go on.
 -- Generated, change the parts instead.
-local m = { version = "1.0.1" }
+local m = { version = "1.0.2" }
 local TAG, INI = "CalcioM Movement & Control: ", "CalcioM_MovementControl.ini"
 local parts, running = {}, nil        -- running = the part that is being started
 

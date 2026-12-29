@@ -4,8 +4,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. Tested offline: it does exactly the same as the three single modules.*
+*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. The functions that are on since 1.0.2 are not confirmed in a match.*
 
+- **1.0.2** On by default now: `duel_values`, `light_contact`, `pressing_moments`, `easy_catches`, `claim_crosses`. If you keep your ini, your values stay.
 - **1.0.1** HumanAI 2.31, DefensiveAI 2.21 and KeeperAI 2.8 in one module, since release 1.3.0:
   - One module and one ini instead of three. Your old values are taken over at the first start.
   - Fixed: after changing your team in the controller menu after kick-off, the AI modules come back after about ten seconds of play.
@@ -13,8 +14,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Movement & Control
 
-*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. `play_on` and Player Switch with two people on one team are not confirmed in a match.*
+*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. `acceleration`, `true_form`, `close_control`, `play_on` and Player Switch with two people on one team are not confirmed in a match.*
 
+- **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
   - One module and one ini instead of three. Your old values are taken over at the first start.
   - After a stumble players run on sooner if the ball lies in front of them. New setting: `play_on` (off).
@@ -22,10 +24,10 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passing, Shooting & Set Pieces
 
-*Test status: 28 free kicks in training: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. Not seen in the game yet: knuckleball free kicks in this version, penalties and corners from another position, the new AI free kicks. A full match has not been tested yet.*
+*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. The curve fix of 2.26 was tested outside the game with its own ball physics, not in the game yet. Except for the earlier wall, what is on since 2.26 is not confirmed in the game, and a full match has not been tested yet.*
 
-Known issue: from far inside and from the outside the curve is still missing. These free kicks fly like normal shots and can hit the wall more often. A fix is coming.
-
+- **2.26** Fixed: free kicks from far inside and from the outside keep the curve of the position. Before, the ball often flew like a normal shot. It can still hit the wall or miss.
+  - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.
 - **2.25** All changes since 2.18, when the module was called Passes and Shots:
   - Free kicks from four positions: hold LT and tap RB or LB, let go of LT, then shoot. New setting: `own_free_kick_position` (on).
   - Free kick techniques are on now: laces, topspin and knuckleball (`own_free_kicks`), and as an experiment the low shot under the wall (`own_under_the_wall`).
