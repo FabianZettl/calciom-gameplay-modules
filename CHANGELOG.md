@@ -24,9 +24,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passing, Shooting & Set Pieces
 
-*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. The curve fix of 2.26 was tested outside the game with its own ball physics, not in the game yet. Except for the earlier wall, what is on since 2.26 is not confirmed in the game, and a full match has not been tested yet.*
+*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. Except for the earlier wall, what is on since 2.26 is not confirmed in the game, and a full match has not been tested yet.*
 
-- **2.26** Fixed: free kicks from far inside and from the outside keep the curve of the position. Before, the ball often flew like a normal shot. It can still hit the wall or miss.
+- **2.26** Known issue: free kicks with the outside of the foot from the side still often fly like a normal shot. The fix in this version does not solve it yet.
   - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.
 - **2.25** All changes since 2.18, when the module was called Passes and Shots:
   - Free kicks from four positions: hold LT and tap RB or LB, let go of LT, then shoot. New setting: `own_free_kick_position` (on).

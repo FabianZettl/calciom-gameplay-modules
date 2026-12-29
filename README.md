@@ -18,6 +18,8 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 **Test status:** free kicks were tested in training with 28 shots. A full match with the three merged modules has not been tested yet, and most functions that are on since 2.0.1 are not confirmed in a match. Each one has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
+**Known issue:** free kicks with the outside of the foot from the side still often fly like a normal shot. The fix in this version does not solve it yet.
+
 **Player types:** they are set in CalcioM. Without them everybody plays by attributes and playing style.
 
 ## Requirements
