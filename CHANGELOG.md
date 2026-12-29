@@ -4,8 +4,15 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## HumanAI
 
-*Test status: 2.16 ran in eight full matches without a crash. 2.17 and 2.18 are tested offline only. Bolder passes happen only as often as the game itself finds a free man, the module cannot add a pass the game does not offer.*
+*Test status: Ran in two full matches without errors. The clear chance shot and the corner tasks are tested offline only. If you change your team in the controller menu after kick-off, the AI plays like in the original for that match.*
 
+- **2.28** All changes since 2.18:
+  - The AI shoots when it has a clear path to goal in your box and nobody is close. Block the path or get tight and it has to pass or loses the ball. No bonus on aim or power.
+  - The striker goes into the box when the ball is out wide. Also for team-mates you do not control.
+  - High balls under pressure: the AI flicks on, lays back, heads sideways or clears, depending on who is free.
+  - AI corners: players get tasks like near post, far post, edge of the box or staying back, and it is not always the same player who gets the ball.
+  - Under pressure in its own third the AI plays it safe or clears it instead of dribbling.
+  - Base values included. The base gameplay values come from "PS9 Ignite Soccer Special Z3 – How I Play Wide Range Keeper + Attack Variation + Ultra Defense" by SLKing, shared freely with the community. Our modules are built on top of them and change a lot of how the AI plays. Thanks SLKing!
 - **2.18** A one on one on the wing no longer swallows a cross the player wanted to play, and good crossers cross more often when two team-mates are in the box. Players who want to carry the ball into open space now really do it. Dribblers play their feint as soon as their foot is free instead of missing the moment. The log shows crosses, early crosses and forward balls under their real names. New settings: `crosses`, `carry_into_space`, `feint_timing` (on).
 - **2.17** Two attackers no longer run into the same space. Strikers in your team you do not control brake just before the last line and wait when you keep the ball. Player types from CalcioM stay after substitutions.
 - **2.16** Strikers wait at the last line while their team-mate on the ball cannot pass, instead of running offside. Also strikers in your team you do not control. At a draw the AI is a little braver from the start, and this fades from minute 55.
@@ -25,8 +32,13 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## DefensiveAI
 
-*Test status: 2.9 ran in eight full matches without a crash. 2.10 and 2.11 are tested offline only. Counter-pressing is not confirmed in a match yet. Neither are last-man fouls, frustration fouls and derbies.*
+*Test status: Ran in two full matches without errors. `hold_line`, `midfield_link` and `pressing_moments` are tested offline only.*
 
+- **2.19** All changes since 2.11:
+  - Second balls: players wait at the edge of the box before a shot and follow up on rebounds. Also your team-mates you do not control.
+  - If nobody goes for your pass, the best placed team-mate comes to meet it.
+  - Clearances go where they make sense.
+  - Off by default: `pressing_moments` (deep teams press now and then), `hold_line` and `midfield_link` (team shape after losing the ball).
 - **2.11** Fixed: the player who commits a foul and the player who is fouled were mixed up. The rule for a second yellow card, the derby rule and the card statistics in the log now look at the right player.
 - **2.10** The opponent's holding midfielder keeps moving into the passing lane to your most dangerous player behind him. Player types from CalcioM stay after substitutions.
 - **2.9** Strikers, number tens and wingers press when the team tactics ask for it: one goes for the ball, one closes the next pass. New setting: `forward_pressing` (on).
@@ -43,8 +55,11 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## KeeperAI
 
-*Test status: 2.0 ran in eight full matches without a crash. 2.1 is tested offline only.*
+*Test status: Ran in two full matches without errors.*
 
+- **2.7** All changes since 2.1:
+  - Reads one on ones: he comes out earlier when the ball is far from the attacker's foot and stays when it is close. No extra speed, no better saves. Same for both keepers, `read_one_on_ones = 0` turns it off.
+  - Off by default: `claim_crosses` (good keepers come for high crosses and hold them) and `easy_catches` (holds easy balls instead of punching them).
 - **2.1** Sweeper keepers offer themselves for the back pass when the lane is blocked. Same for both teams.
 - **2.0** Sweeper keepers stand higher when the ball is far away and come out earlier. Defensive keepers stay on their line. New setting: `sweeper` (on).
 - **1.9** The AI goalkeeper decides between a short pass, a long pass and a clearance. New setting: `distribution` (on).
@@ -53,8 +68,17 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passes and Shots
 
-*Test status: 2.11 ran in eight full matches without a crash. The trivela cross (LT+B) does not always come out yet, and some trivelas have no outside-of-the-foot animation.*
+*Test status: Ran in two full matches without errors. All free kicks and the AI corner variety are tested offline only.*
 
+- **2.18** All changes since 2.11:
+  - Your own buttons: every technique has its own `key_` line in the ini.
+  - The driven pass starts softer (`driven_factor` 1.4) and rolls out instead of stopping suddenly. Your old ini keeps its own value.
+  - Trivelas use the outside of the foot more often. If the game has no fitting animation, only a little of the curve stays.
+  - Two new crosses, off by default: `curled_cross` (RT+B) and `early_cross` (LB+B).
+  - Experimental, off by default:
+    - `own_free_kicks`: LT+RT+X laces, LT+X knuckleball, RB+X topspin. With `own_under_the_wall` also RT+RB+X, low under the wall.
+    - `own_corners`: RT+B more curve, LB+B driven, RB+B high.
+    - `ai_free_kicks`, `ai_under_the_wall` and `ai_corners`: more variety for the AI.
 - **2.11** Knuckleball for power shots (LT+RT+X) from about 18 m by very good shooters. The goalkeeper already knows its path, so it is not harder to save for him than other shots. New settings: `knuckleball`, `ai_knuckleball` (both off).
 - **2.10** Driven passes, chips, trivelas, curled balls and high through balls depend on the passer: clean from a rating of about 85, below that sometimes too hard, too soft or with too much or too little curve (at most 12 % power and 25 % curve). Pressure, the weak foot and fatigue make it harder. The direction is never turned. Low trivela passes are 11 % softer. Normal passes and all shots are not changed. New settings: `trivela_pass_power`, `skill_own_team`, `skill_ai`.
 - **2.9** Trivelas, curled balls and finesse shots bend more for players with a high curl rating: nothing up to 70, full bonus of 25 % from 92. The target stays the same. The AI gets the same bonus. More power shots have an instep animation. New setting: `curl_bonus`.
@@ -64,14 +88,22 @@ Every module has its own version. "Tested offline" means: checked against the ga
 - **2.6** Trivelas swing out and bend back onto your line. Settings, overlay and log are in English, so old setting names no longer work.
 - **2.4** Trivelas arrive on the line you aimed at.
 
+## Player Switch
+
+*Test status: ran in one full match with one player without errors. Two people on one team is tested offline only.*
+
+- **0.1** First version: the right stick picks the player you point at. Off by default, set `direct_stick = 1`.
+
 ## Dribbling
 
 *Test status: 0.1 ran in eight full matches without a crash. Pace and the LT feints were noticeable, the other parts are not confirmed yet.*
 
+- **0.2** Only safer: runs without Sider's Lua compiler, which froze the game once. Why it did is not proven.
 - **0.1** First version: bigger gap in pace and acceleration between quick and slow players, true form, close control and LT feints. Same formulas for both teams. Settings: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints` (all off).
 
 ## Fluid Motion
 
 *Test status: early test version, its look is not confirmed.*
 
+- **0.2** Only safer: runs without Sider's Lua compiler, which froze the game once. Why it did is not proven.
 - **0.1** First test version.

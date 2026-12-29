@@ -1,7 +1,8 @@
 -- CalcioM Fluid Motion: softer transitions between running and standing motions without the ball (memory only, the exe stays unchanged).
 -- Settings: CalcioM_FluidMotion.ini next to this file.
 local ffi = ffi
-local m = { version = "0.1" }
+local m = { version = "0.2" }
+if jit and jit.off then jit.off(true, true) end              -- Siders Lua-Uebersetzer ist einmal abgestuerzt: diese Datei laeuft ohne ihn
 local TAG, CODE_AB = "CalcioM_FluidMotion: ", 0x1000
 
 -- CODE_ANFANG

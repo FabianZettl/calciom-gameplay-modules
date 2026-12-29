@@ -1,9 +1,10 @@
--- CalcioM Dribbling 0.1 for SP Football Life 2027 (27.1.2) and Sider 7.4.1
+-- CalcioM Dribbling 0.2 for SP Football Life 2027 (27.1.2) and Sider 7.4.1
 -- Pace, acceleration, close control and feints follow the real attributes, the same for both teams, never better than in the original.
 -- Settings: CalcioM_Dribbling.ini next to this file. Only memory is changed, the exe stays untouched.
 -- Before anything is written, every address is compared with the expected bytes. If one differs, the module stays off and says so in sider.log.
 local ffi = ffi
-local m = { version = "0.1" }
+local m = { version = "0.2" }
+if jit and jit.off then jit.off(true, true) end              -- Sider's Lua compiler crashed once in the button code: this file runs without it, a few microseconds per frame
 local TAG, CODE_AB = "CalcioM_Dribbling: ", 0x1000
 
 local CODE = table.concat {

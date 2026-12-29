@@ -9,12 +9,14 @@ modules="CalcioM_HumanAI|HumanAI
 CalcioM_DefensiveAI|DefensiveAI
 CalcioM_KeeperAI|KeeperAI
 calciom_pass_schuss|Passes and Shots
+CalcioM_PlayerSwitch|Player Switch
 CalcioM_Dribbling|Dribbling
 CalcioM_FluidMotion|Fluid Motion"
 
-# .lua and .ini each, plus the derby list
-[ "$(ls modules | wc -l)" = "$(($(wc -l <<<"$modules") * 2 + 1))" ] || fail "modules/ holds a missing or unknown file"
-if grep -rnE '/home/|/mnt/|[A-Za-z]:\\Users|[[:alnum:]._]+@[[:alnum:]-]+\.[a-z]' modules README.md CHANGELOG.md INSTALL.txt; then fail "private path or address"; fi
+# .lua and .ini each, plus the derby list and the base values folder
+[ "$(ls modules | wc -l)" = "$(($(wc -l <<<"$modules") * 2 + 2))" ] || fail "modules/ holds a missing or unknown file"
+[ "$(ls modules/CalcioM_BaseValues | wc -l)" = 4 ] || fail "CalcioM_BaseValues needs four files"
+if grep -rnIE '/home/|/mnt/|[A-Za-z]:\\Users|[[:alnum:]._]+@[[:alnum:]-]+\.[a-z]' modules README.md CHANGELOG.md INSTALL.txt; then fail "private path or address"; fi
 
 rm -rf dist; mkdir dist
 while IFS='|' read -r stem name; do
@@ -27,7 +29,8 @@ while IFS='|' read -r stem name; do
   [[ $first == "- **$v** "* ]] || fail "$name: newest CHANGELOG entry is not $v"
   grep -qF "lua.module = \"$stem.lua\"" INSTALL.txt || fail "$name: missing in INSTALL.txt"
   extra=(); [ "$stem" != CalcioM_DefensiveAI ] || extra=(modules/CalcioM_Derbies.txt)
-  zip -q "dist/CalcioM_${name// /_}_$v.zip" INSTALL.txt LICENSE "modules/$stem.lua" "modules/$stem.ini" "${extra[@]}"
+  [ "$stem" != CalcioM_HumanAI ] || extra=(modules/CalcioM_BaseValues)
+  zip -qr "dist/CalcioM_${name// /_}_$v.zip" INSTALL.txt LICENSE "modules/$stem.lua" "modules/$stem.ini" "${extra[@]}"
 done <<<"$modules"
 zip -qr dist/CalcioM_Gameplay_Modules.zip INSTALL.txt CHANGELOG.md LICENSE modules
 ls -l dist

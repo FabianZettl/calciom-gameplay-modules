@@ -6,14 +6,19 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| HumanAI | 2.18 | Passing, shooting, decisions and runs of the AI, with human mistakes |
-| DefensiveAI | 2.11 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
-| KeeperAI | 2.1 | Both goalkeepers live by their real attributes, sweeper keepers come out, the AI keeper builds up play |
-| Passes and Shots | 2.11 | Trivela, driven passes, chips and power shots on their own buttons |
-| Dribbling | 0.1 | Bigger gap in pace and acceleration, close control and LT feints. **Every part is off by default** |
-| Fluid Motion | 0.1 | Softer changes between running motions without the ball |
+| HumanAI | 2.28 | Passing, shooting, decisions and runs of the AI, with human mistakes |
+| DefensiveAI | 2.19 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
+| KeeperAI | 2.7 | Both goalkeepers live by their real attributes, sweeper keepers come out, the AI keeper builds up play |
+| Passes and Shots | 2.18 | Trivela, driven passes, chips and power shots on their own buttons |
+| Player Switch | 0.1 | The right stick picks the player you point at. **Off by default** |
+| Dribbling | 0.2 | Bigger gap in pace and acceleration, close control and LT feints. **Every part is off by default** |
+| Fluid Motion | 0.2 | Softer changes between running motions without the ball |
 
-**Early versions:** the versions of release 1.1.0 ran in eight full matches without a crash. HumanAI 2.17 and 2.18, DefensiveAI 2.10 and 2.11 and KeeperAI 2.1 are tested offline only. The [changelog](CHANGELOG.md) has the test status of every module.
+**Early versions:** the current versions ran in two full matches without errors. Still tested offline only: the clear chance shot, the corner tasks, all free kicks, AI corner variety, Player Switch with two people on one team, `hold_line`, `midfield_link` and `pressing_moments`. The [changelog](CHANGELOG.md) has the test status of every module.
+
+**Known issue:** choose your team before kick-off. If you change it in the controller menu later, the AI plays like in the original for that match.
+
+**Player types:** they are set in CalcioM and need its next version. Until then everybody plays by attributes and playing style.
 
 ## Requirements
 
@@ -43,19 +48,24 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | Real pace gaps, close control or LT feints | Set the part to 1 in `CalcioM_Dribbling.ini` |
 | Knuckleball power shots | `knuckleball = 1` in `calciom_pass_schuss.ini` |
 | Keepers stay closer to their line | `sweeper = 0` in `CalcioM_KeeperAI.ini` |
+| Switch players with the right stick | `direct_stick = 1` in `CalcioM_PlayerSwitch.ini` |
+| Other buttons for the special passes and shots | The `key_` lines in `calciom_pass_schuss.ini` |
+| Your own free kicks and corners (experimental) | `own_free_kicks = 1`, `own_corners = 1` in `calciom_pass_schuss.ini` |
+| Keepers do not read one on ones | `read_one_on_ones = 0` in `CalcioM_KeeperAI.ini` |
 | A module off | `enabled = 0` in its ini |
 
 ## Your own team
 
 - Your aim is never changed, and normal passes and shots keep your power. Passes and Shots changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
+- Player Switch changes only who you select with the right stick, and only with `direct_stick = 1`.
 - KeeperAI treats your goalkeeper like the opponent's. Only the build-up play (`distribution`) is for the AI opponent alone.
 - Dribbling uses the same formulas for both teams, also for the player you control. Slower players get slower, nobody gets faster than in the original.
-- DefensiveAI only changes your team in one point: strikers, number tens and wingers you do not control press when your team tactics ask for it (`forward_pressing`). Its referee rules (derbies, second yellow) count for both teams. `light_contact`, off by default, counts for all players, also the one you control.
+- DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), and clearances go wide (`clearance_direction`). Its referee rules (derbies, second yellow) count for both teams. `light_contact`, off by default, counts for all players, also the one you control.
 
 ## Buttons for Passes and Shots
 
-Default layout. A double tap is the same button again within about a third of a second.
+Default layout, every technique has its own `key_` line in the ini. A double tap is the same button again within about a third of a second.
 
 | Technique | Xbox | PlayStation |
 |---|---|---|
@@ -78,6 +88,10 @@ Default layout. A double tap is the same button again within about a third of a 
 
 Tell us your difficulty level and what felt wrong, here as an issue or in `#real-football-intelligence` on the [CalcioM Discord](https://discord.gg/UcPWyG4cTc). If the game crashed, attach `sider.log`.
 
+## Credits
+
+The base gameplay values come from "PS9 Ignite Soccer Special Z3 – How I Play Wide Range Keeper + Attack Variation + Ultra Defense" by SLKing, shared freely with the community. Our modules are built on top of them and change a lot of how the AI plays. Thanks SLKing!
+
 ## Licence
 
-[MIT](LICENSE). Unofficial fan project, not affiliated with Konami or the Football Life team. This repository contains no game files.
+[MIT](LICENSE) for our own code. The base values in `modules/CalcioM_BaseValues` are SLKing's work and not covered by it. Unofficial fan project, not affiliated with Konami or the Football Life team.

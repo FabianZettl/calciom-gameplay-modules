@@ -3,13 +3,14 @@ For SP Football Life 2027 (27.1.2), Sider 7.4.1
 
 INSTALL
 1. Close the game and Sider. Make a copy of SiderAddons\sider.ini.
-2. Copy the files from the folder modules into SiderAddons\modules. CalcioM_Derbies.txt belongs to DefensiveAI.
+2. Copy everything from the folder modules into SiderAddons\modules. The folder CalcioM_BaseValues belongs to HumanAI, CalcioM_Derbies.txt to DefensiveAI.
 3. In SiderAddons\sider.ini set   lua.enabled = 1   and   luajit.ext.enabled = 1
 4. Below the other lua.module lines, add the line of each module you copied:
 
    lua.module = "CalcioM_HumanAI.lua"
    lua.module = "CalcioM_DefensiveAI.lua"
    lua.module = "CalcioM_KeeperAI.lua"
+   lua.module = "CalcioM_PlayerSwitch.lua"     (off, switch it on in CalcioM_PlayerSwitch.ini)
    lua.module = "CalcioM_Dribbling.lua"        (every part is off, switch it on in CalcioM_Dribbling.ini)
    lua.module = "CalcioM_FluidMotion.lua"
    lua.module = "calciom_pass_schuss.lua"      (Passes and Shots)
@@ -20,10 +21,13 @@ Load every module only once. Remove older copies under another name (calciom_ki_
 from sider.ini, because they change the same places in the game.
 
 UPDATE
-Close the game and Sider and replace the .lua files and CalcioM_Derbies.txt (keep your own lines). You can keep your .ini files: new settings then use their default values.
-To change a new setting, copy it from the new ini into yours.
+Close the game and Sider, replace the .lua files and CalcioM_Derbies.txt (keep your own lines) and copy the folder CalcioM_BaseValues next to them, always together with CalcioM_HumanAI.lua.
+Take the new .ini files too, with your old ones most new things stay off. If you changed values, copy them over.
 Passes and Shots 2.5 or older: replace the ini too and set your values again, the setting names are English since 2.6.
 
 REMOVE
-Close the game and Sider. Delete the module's line from sider.ini and its .lua, .ini and .kasten files (DefensiveAI: also CalcioM_Derbies.txt) from SiderAddons\modules.
+Close the game and Sider. Delete the module's line from sider.ini and its .lua, .ini and .kasten files (DefensiveAI: also CalcioM_Derbies.txt, HumanAI: also the folder CalcioM_BaseValues) from SiderAddons\modules.
 The exe is never changed, so nothing else has to be restored.
+
+CREDITS
+The base gameplay values come from "PS9 Ignite Soccer Special Z3 - How I Play Wide Range Keeper + Attack Variation + Ultra Defense" by SLKing, shared freely with the community. Our modules are built on top of them and change a lot of how the AI plays. Thanks SLKing!
