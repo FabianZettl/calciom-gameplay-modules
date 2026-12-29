@@ -4,8 +4,10 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## HumanAI
 
-*Test status: 2.14 ran in one full match without a crash. 2.15 and 2.16 are tested offline only. Strikers can still start too early when the player on the ball could pass but does not.*
+*Test status: 2.16 ran in eight full matches without a crash. 2.17 and 2.18 are tested offline only. Bolder passes happen only as often as the game itself finds a free man, the module cannot add a pass the game does not offer.*
 
+- **2.18** A one on one on the wing no longer swallows a cross the player wanted to play, and good crossers cross more often when two team-mates are in the box. Players who want to carry the ball into open space now really do it. Dribblers play their feint as soon as their foot is free instead of missing the moment. The log shows crosses, early crosses and forward balls under their real names. New settings: `crosses`, `carry_into_space`, `feint_timing` (on).
+- **2.17** Two attackers no longer run into the same space. Strikers in your team you do not control brake just before the last line and wait when you keep the ball. Player types from CalcioM stay after substitutions.
 - **2.16** Strikers wait at the last line while their team-mate on the ball cannot pass, instead of running offside. Also strikers in your team you do not control. At a draw the AI is a little braver from the start, and this fades from minute 55.
 - **2.15** AI attackers hesitate for three quarters of a second at most before a shot. Pushing the ball past a defender no longer breaks off the one on one.
 - **2.14** Team-mates get out of the way when you sprint at them and offer help under pressure. The best passer in midfield comes for the ball and spreads the play. New settings: `clear_lane`, `deep_playmaker` (on).
@@ -23,8 +25,10 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## DefensiveAI
 
-*Test status: 2.8 ran in one full match without a crash. 2.9 is tested offline only. Pressing depends on reading the team tactics, counter-pressing is not confirmed in a match yet. Neither are last-man fouls, frustration fouls and derbies.*
+*Test status: 2.9 ran in eight full matches without a crash. 2.10 and 2.11 are tested offline only. Counter-pressing is not confirmed in a match yet. Neither are last-man fouls, frustration fouls and derbies.*
 
+- **2.11** Fixed: the player who commits a foul and the player who is fouled were mixed up. The rule for a second yellow card, the derby rule and the card statistics in the log now look at the right player.
+- **2.10** The opponent's holding midfielder keeps moving into the passing lane to your most dangerous player behind him. Player types from CalcioM stay after substitutions.
 - **2.9** Strikers, number tens and wingers press when the team tactics ask for it: one goes for the ball, one closes the next pass. New setting: `forward_pressing` (on).
 - **2.8** Holding and central midfielders follow their playing style. New setting: `midfield_types` (on).
 - **2.7** Prepared for roles without the ball from CalcioM. Without them nothing changes.
@@ -39,8 +43,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## KeeperAI
 
-*Test status: 2.0 ran in one full match without a crash.*
+*Test status: 2.0 ran in eight full matches without a crash. 2.1 is tested offline only.*
 
+- **2.1** Sweeper keepers offer themselves for the back pass when the lane is blocked. Same for both teams.
 - **2.0** Sweeper keepers stand higher when the ball is far away and come out earlier. Defensive keepers stay on their line. New setting: `sweeper` (on).
 - **1.9** The AI goalkeeper decides between a short pass, a long pass and a clearance. New setting: `distribution` (on).
 - **1.8** Fixed a wrong note in `sider.log` after a normal exit. The goalkeepers behave as before.
@@ -48,7 +53,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passes and Shots
 
-*Test status: 2.10 ran in full matches without errors. 2.11 is tested offline only. The trivela cross (LT+B) does not always come out yet, and some trivelas have no outside-of-the-foot animation.*
+*Test status: 2.11 ran in eight full matches without a crash. The trivela cross (LT+B) does not always come out yet, and some trivelas have no outside-of-the-foot animation.*
 
 - **2.11** Knuckleball for power shots (LT+RT+X) from about 18 m by very good shooters. The goalkeeper already knows its path, so it is not harder to save for him than other shots. New settings: `knuckleball`, `ai_knuckleball` (both off).
 - **2.10** Driven passes, chips, trivelas, curled balls and high through balls depend on the passer: clean from a rating of about 85, below that sometimes too hard, too soft or with too much or too little curve (at most 12 % power and 25 % curve). Pressure, the weak foot and fatigue make it harder. The direction is never turned. Low trivela passes are 11 % softer. Normal passes and all shots are not changed. New settings: `trivela_pass_power`, `skill_own_team`, `skill_ai`.
@@ -61,7 +66,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Dribbling
 
-*Test status: 0.1 ran in one full match without a crash. Pace and the LT feints were noticeable, the other parts are not confirmed yet.*
+*Test status: 0.1 ran in eight full matches without a crash. Pace and the LT feints were noticeable, the other parts are not confirmed yet.*
 
 - **0.1** First version: bigger gap in pace and acceleration between quick and slow players, true form, close control and LT feints. Same formulas for both teams. Settings: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints` (all off).
 

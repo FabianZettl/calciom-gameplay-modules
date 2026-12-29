@@ -6,14 +6,14 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| HumanAI | 2.16 | Passing, shooting, decisions and runs of the AI, with human mistakes |
-| DefensiveAI | 2.9 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
-| KeeperAI | 2.0 | Both goalkeepers live by their real attributes, sweeper keepers come out, the AI keeper builds up play |
+| HumanAI | 2.18 | Passing, shooting, decisions and runs of the AI, with human mistakes |
+| DefensiveAI | 2.11 | Late reactions, duels, covering, pressing and fouls of the AI, derbies, second yellow cards |
+| KeeperAI | 2.1 | Both goalkeepers live by their real attributes, sweeper keepers come out, the AI keeper builds up play |
 | Passes and Shots | 2.11 | Trivela, driven passes, chips and power shots on their own buttons |
 | Dribbling | 0.1 | Bigger gap in pace and acceleration, close control and LT feints. **Every part is off by default** |
 | Fluid Motion | 0.1 | Softer changes between running motions without the ball |
 
-**Early versions:** two real matches ran without a crash, the last one with HumanAI 2.14, DefensiveAI 2.8, KeeperAI 2.0, Passes and Shots 2.10 and Dribbling 0.1. HumanAI 2.16, DefensiveAI 2.9 and Passes and Shots 2.11 are tested offline only. The [changelog](CHANGELOG.md) has the test status of every module.
+**Early versions:** the versions of release 1.1.0 ran in eight full matches without a crash. HumanAI 2.17 and 2.18, DefensiveAI 2.10 and 2.11 and KeeperAI 2.1 are tested offline only. The [changelog](CHANGELOG.md) has the test status of every module.
 
 ## Requirements
 
