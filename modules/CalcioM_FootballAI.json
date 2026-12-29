@@ -1,0 +1,1603 @@
+{
+ "format": 1,
+ "id": "calciom-football-ai",
+ "name": "CalcioM Football AI",
+ "version": "1.0.1",
+ "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
+ "license": "free, base values by SLKing",
+ "parts": [
+  {
+   "name": "HumanAI",
+   "version": "2.31"
+  },
+  {
+   "name": "DefensiveAI",
+   "version": "2.21"
+  },
+  {
+   "name": "KeeperAI",
+   "version": "2.8"
+  }
+ ],
+ "requires": {
+  "game": "Football Life 2027, checked by the bytes at every address before writing",
+  "sider": "7.4.1",
+  "sider_ini": {
+   "lua.enabled": "1",
+   "luajit.ext.enabled": "1"
+  }
+ },
+ "sider_ini_lines": [
+  "lua.module = \"CalcioM_FootballAI.lua\""
+ ],
+ "replaces": [
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_HumanAI.lua\"",
+   "files": [
+    "modules/CalcioM_HumanAI.lua",
+    "modules/CalcioM_HumanAI.ini"
+   ],
+   "ini_section": "HumanAI"
+  },
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_DefensiveAI.lua\"",
+   "files": [
+    "modules/CalcioM_DefensiveAI.lua",
+    "modules/CalcioM_DefensiveAI.ini"
+   ],
+   "ini_section": "DefensiveAI"
+  },
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_KeeperAI.lua\"",
+   "files": [
+    "modules/CalcioM_KeeperAI.lua",
+    "modules/CalcioM_KeeperAI.ini"
+   ],
+   "ini_section": "KeeperAI"
+  }
+ ],
+ "files": [
+  {
+   "path": "modules/CalcioM_BaseValues/constant_match.bin",
+   "size": 4893,
+   "sha256": "50b8d956036b90b887e2c9f9de1c126741745ec95e08726c52ade298e2d851c4",
+   "keep_user_values": false
+  },
+  {
+   "path": "modules/CalcioM_BaseValues/constant_player.bin",
+   "size": 40644,
+   "sha256": "a7945d70ca9bcf7fb28ebe3542b2ef30e4948e1239e78ea4b21fff1bd0279da2",
+   "keep_user_values": false
+  },
+  {
+   "path": "modules/CalcioM_BaseValues/constant_shootAging.bin",
+   "size": 464,
+   "sha256": "2e533f199b32a1b4a672492cbf621ab3865669b754da3ba768c81c339c1f9e65",
+   "keep_user_values": false
+  },
+  {
+   "path": "modules/CalcioM_BaseValues/constant_team.bin",
+   "size": 1358,
+   "sha256": "e30a329d442c18a192d2963dd77d025e111f6d6c41d55a255d29ba245d507bed",
+   "keep_user_values": false
+  },
+  {
+   "path": "modules/CalcioM_Derbies.txt",
+   "size": 17383,
+   "sha256": "c94f3710f379202be389311e40b46304accb98bb2bfdace5069d2fcf9eb5cf3b",
+   "keep_user_values": false
+  },
+  {
+   "path": "modules/CalcioM_FootballAI.ini",
+   "size": 26358,
+   "sha256": "f94ec87ae4e635e7f75bc54427d62c8bc5a690118ee452f1cc940971e340acfe",
+   "keep_user_values": true
+  },
+  {
+   "path": "modules/CalcioM_FootballAI.lua",
+   "size": 565755,
+   "sha256": "a929f3d61bf2ec940d7d4f21d24d426d40d0d9744ca12849c3d97009a1bd036f",
+   "keep_user_values": false
+  }
+ ],
+ "patches": [
+  {
+   "address": "0x1404f783e",
+   "length": 5
+  },
+  {
+   "address": "0x1405025de",
+   "length": 5
+  },
+  {
+   "address": "0x1405b7875",
+   "length": 5
+  },
+  {
+   "address": "0x1405b78e4",
+   "length": 5
+  },
+  {
+   "address": "0x1406021f3",
+   "length": 8
+  },
+  {
+   "address": "0x140617d23",
+   "length": 5
+  },
+  {
+   "address": "0x14061827c",
+   "length": 5
+  },
+  {
+   "address": "0x140618a57",
+   "length": 5
+  },
+  {
+   "address": "0x14074cf91",
+   "length": 5
+  },
+  {
+   "address": "0x140752c37",
+   "length": 5
+  },
+  {
+   "address": "0x14075481e",
+   "length": 5
+  },
+  {
+   "address": "0x140756956",
+   "length": 5
+  },
+  {
+   "address": "0x14075b1f0",
+   "length": 5
+  },
+  {
+   "address": "0x14075f47c",
+   "length": 5
+  },
+  {
+   "address": "0x14079c059",
+   "length": 5
+  },
+  {
+   "address": "0x14083998d",
+   "length": 7
+  },
+  {
+   "address": "0x140844ddc",
+   "length": 5
+  },
+  {
+   "address": "0x140845482",
+   "length": 5
+  },
+  {
+   "address": "0x1408458ab",
+   "length": 5
+  },
+  {
+   "address": "0x14095e95c",
+   "length": 8
+  },
+  {
+   "address": "0x14096f90a",
+   "length": 5
+  },
+  {
+   "address": "0x14096fece",
+   "length": 5
+  },
+  {
+   "address": "0x140971b70",
+   "length": 5
+  },
+  {
+   "address": "0x140972034",
+   "length": 5
+  },
+  {
+   "address": "0x1409798ac",
+   "length": 9
+  },
+  {
+   "address": "0x14211102f",
+   "length": 5
+  },
+  {
+   "address": "0x142111109",
+   "length": 5
+  },
+  {
+   "address": "0x14211366b",
+   "length": 5
+  },
+  {
+   "address": "0x142113ee3",
+   "length": 5
+  },
+  {
+   "address": "0x142114084",
+   "length": 5
+  },
+  {
+   "address": "0x1421141c8",
+   "length": 5
+  },
+  {
+   "address": "0x142115ec9",
+   "length": 8
+  },
+  {
+   "address": "0x14211635a",
+   "length": 8
+  },
+  {
+   "address": "0x142120787",
+   "length": 5
+  },
+  {
+   "address": "0x1421207b9",
+   "length": 5
+  },
+  {
+   "address": "0x14212087e",
+   "length": 5
+  },
+  {
+   "address": "0x142122252",
+   "length": 5
+  },
+  {
+   "address": "0x14212d947",
+   "length": 5
+  },
+  {
+   "address": "0x142136bbe",
+   "length": 5
+  },
+  {
+   "address": "0x1421370f9",
+   "length": 5
+  },
+  {
+   "address": "0x1425c4590",
+   "length": 16
+  },
+  {
+   "address": "0x142630200",
+   "length": 8
+  },
+  {
+   "address": "0x1426303f0",
+   "length": 8
+  },
+  {
+   "address": "0x1426304b0",
+   "length": 8
+  },
+  {
+   "address": "0x1426320b0",
+   "length": 8
+  },
+  {
+   "address": "0x142634968",
+   "length": 8
+  },
+  {
+   "address": "0x142634b58",
+   "length": 8
+  },
+  {
+   "address": "0x142634d58",
+   "length": 8
+  },
+  {
+   "address": "0x142635a30",
+   "length": 8
+  },
+  {
+   "address": "0x142639f38",
+   "length": 8
+  },
+  {
+   "address": "0x142bef000",
+   "length": 8
+  },
+  {
+   "address": "0x142bef020",
+   "length": 8
+  }
+ ],
+ "game_files": [
+  "common/match/constant/constant_match.bin",
+  "common/match/constant/constant_player.bin",
+  "common/match/constant/constant_shootAging.bin",
+  "common/match/constant/constant_team.bin"
+ ],
+ "changes": "Three modules instead of seven. The game plays as before, your old settings are taken over.",
+ "settings": [
+  {
+   "section": "HumanAI",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Human-like AI",
+   "text": "Switches the whole part on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "level",
+   "type": "choice",
+   "default": 2,
+   "name": "Mistake level",
+   "text": "How often AI passes and shots go wrong.",
+   "restart": false,
+   "choices": [
+    {
+     "value": 1,
+     "name": "Light"
+    },
+    {
+     "value": 2,
+     "name": "Medium"
+    },
+    {
+     "value": 3,
+     "name": "Strong"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_pass_side",
+   "type": "slider",
+   "default": 1.8,
+   "name": "Pass error sideways",
+   "text": "Factor on the game's own sideways error, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_pass_height",
+   "type": "slider",
+   "default": 1.8,
+   "name": "Pass error in height",
+   "text": "Factor on the game's own height error of passes, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_shot_side",
+   "type": "slider",
+   "default": 1.8,
+   "name": "Shot error sideways",
+   "text": "Factor on the game's own sideways error of shots, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_shot_height",
+   "type": "slider",
+   "default": 1.8,
+   "name": "Shot error in height",
+   "text": "Factor on the game's own height error of shots, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_close_finish",
+   "type": "slider",
+   "default": 1.3,
+   "name": "Close finish error",
+   "text": "Extra factor for AI shots up to 16 m from goal, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "ai_error_pace",
+   "type": "slider",
+   "default": 1.4,
+   "name": "Pace error",
+   "text": "How often the ball is too hard or too soft, replaces the value of the level.",
+   "restart": false,
+   "min": 1,
+   "max": 4,
+   "step": 0.05,
+   "optional": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "shot_variety",
+   "type": "switch",
+   "default": 1,
+   "name": "Shot variety",
+   "text": "AI players pick different shot types by ability and distance.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_unchanged",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Weight: game's own shot",
+   "text": "How often the shot the game wanted is kept.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_weak_roller",
+   "type": "slider",
+   "default": 0.12,
+   "name": "Weight: weak roller",
+   "text": "How often a weak shot along the ground happens, mostly with weak shooters.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_placed",
+   "type": "slider",
+   "default": 0.9,
+   "name": "Weight: placed shot",
+   "text": "How often good finishers place the ball into the corner.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_low_hard",
+   "type": "slider",
+   "default": 0.6,
+   "name": "Weight: low hard shot",
+   "text": "How often the AI shoots low and hard.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_power",
+   "type": "slider",
+   "default": 1.2,
+   "name": "Weight: power shot",
+   "text": "How often players with kicking power hit it hard from distance.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "weight_finesse",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Weight: finesse shot",
+   "text": "How often good curlers bend it into the top corner.",
+   "restart": false,
+   "min": 0,
+   "max": 10,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "power_cap_weak",
+   "type": "slider",
+   "default": 0.6,
+   "name": "Power limit, weak shooters",
+   "text": "Highest shot power for kicking power 50 and below.",
+   "restart": false,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "power_cap_strong",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Power limit, strong shooters",
+   "text": "Highest shot power for kicking power 95 and above.",
+   "restart": false,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "long_shots",
+   "type": "switch",
+   "default": 1,
+   "name": "Long shots",
+   "text": "Players with enough kicking power may shoot from distance.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "long_shots_from_kicking_power",
+   "type": "slider",
+   "default": 80,
+   "name": "Long shots from kicking power",
+   "text": "Kicking power a player needs for long shots.",
+   "restart": false,
+   "min": 40,
+   "max": 99,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "pass_preferences",
+   "type": "switch",
+   "default": 1,
+   "name": "Pass preferences",
+   "text": "Pass choice fits the passing ability of the player.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "pass_preferences_strength",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Pass preferences strength",
+   "text": "How much ability changes the pass choice.",
+   "restart": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "risk",
+   "type": "switch",
+   "default": 1,
+   "name": "Risk by situation",
+   "text": "Score, time and pressure decide how bold the AI passes.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "finishing_situation",
+   "type": "switch",
+   "default": 1,
+   "name": "Finishing by situation",
+   "text": "Weak shooters wait for a better position, good passers lay it off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "dribbling_situation",
+   "type": "switch",
+   "default": 1,
+   "name": "Dribbling by situation",
+   "text": "Good dribblers accelerate into space and pass against two opponents.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "possession",
+   "type": "switch",
+   "default": 1,
+   "name": "Plan on the ball",
+   "text": "Every possession gets a plan such as play first time, carry or shield.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "possession_strength",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Plan on the ball, share",
+   "text": "Share of possessions that get a plan.",
+   "restart": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "runs",
+   "type": "switch",
+   "default": 1,
+   "name": "Runs off the ball",
+   "text": "Playing style and attributes decide who makes a run.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "runs_strength",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Runs strength",
+   "text": "How much style and attributes change the runs.",
+   "restart": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "striker_movement",
+   "type": "switch",
+   "default": 1,
+   "name": "Striker movement",
+   "text": "Strikers run deep, drop off and coordinate in pairs.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "build_up",
+   "type": "switch",
+   "default": 1,
+   "name": "Build-up",
+   "text": "Good centre-backs play the deep ball or carry it forward.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "winger_movement",
+   "type": "switch",
+   "default": 1,
+   "name": "Winger movement",
+   "text": "Wingers cut inside or stay wide by ability and situation.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "midfield_balance",
+   "type": "switch",
+   "default": 1,
+   "name": "Midfield balance",
+   "text": "Central midfielders balance each other, somebody always stays.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "full_back_movement",
+   "type": "switch",
+   "default": 1,
+   "name": "Full-back movement",
+   "text": "Full-backs overlap or move inside when somebody covers.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "number_ten_movement",
+   "type": "switch",
+   "default": 1,
+   "name": "Number ten movement",
+   "text": "Number tens run in behind, follow up or drift away.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "transition",
+   "type": "switch",
+   "default": 1,
+   "name": "After winning the ball",
+   "text": "Quick players start runs, others stay behind.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "runs_own_team",
+   "type": "switch",
+   "default": 1,
+   "name": "Your team-mates run too",
+   "text": "Team-mates you do not control use the same runs.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "attacking_intent",
+   "type": "switch",
+   "default": 1,
+   "name": "Attacking intent",
+   "text": "Good finishers take good positions, a team that trails gets bolder.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "one_on_ones",
+   "type": "switch",
+   "default": 1,
+   "name": "One on ones",
+   "text": "Dribblers look for the one on one when nobody covers.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "fatigue",
+   "type": "switch",
+   "default": 1,
+   "name": "Fatigue",
+   "text": "Tired AI players pass and shoot less accurately.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "nerves",
+   "type": "switch",
+   "default": 1,
+   "name": "Nerves",
+   "text": "Close final phases make AI players less accurate.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "team_gap",
+   "type": "switch",
+   "default": 1,
+   "name": "Team gap",
+   "text": "Clearly weaker AI teams pass and shoot less accurately.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "skill_moves",
+   "type": "switch",
+   "default": 1,
+   "name": "Skill moves",
+   "text": "Skilled AI players use skill moves more often.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "skill_moves_strength",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Skill moves strength",
+   "text": "How much more often skill moves are used.",
+   "restart": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "clear_lane",
+   "type": "switch",
+   "default": 1,
+   "name": "Clear the lane",
+   "text": "Team-mates move out of the way of a sprinting ball carrier.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "crosses",
+   "type": "switch",
+   "default": 1,
+   "name": "Crosses",
+   "text": "Good crossers cross when team-mates are in the box.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "carry_into_space",
+   "type": "switch",
+   "default": 1,
+   "name": "Carry into space",
+   "text": "Players really carry the ball into open space.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "feint_timing",
+   "type": "switch",
+   "default": 1,
+   "name": "Feint timing",
+   "text": "Dribblers play their feint in the right moment.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "clear_under_pressure",
+   "type": "switch",
+   "default": 1,
+   "name": "Clear under pressure",
+   "text": "Closely pressed AI defenders pass, carry or clear the ball.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "corner_targets",
+   "type": "switch",
+   "default": 1,
+   "name": "Corner targets",
+   "text": "AI corners look for the best header, not only the tallest one.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "header_choice",
+   "type": "switch",
+   "default": 1,
+   "name": "Header choice",
+   "text": "AI players clear high balls or head them to a free team-mate.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "corner_runs",
+   "type": "switch",
+   "default": 1,
+   "name": "Corner runs",
+   "text": "AI attackers get different tasks at their own corners.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "deep_playmaker",
+   "type": "switch",
+   "default": 1,
+   "name": "Deep playmaker",
+   "text": "The best passer in midfield comes for the ball and spreads the play.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "box_at_crosses",
+   "type": "switch",
+   "default": 1,
+   "name": "Box at crosses",
+   "text": "The centre forward goes between the posts when a cross is coming.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "clear_chances",
+   "type": "switch",
+   "default": 1,
+   "name": "Clear chances",
+   "text": "A free AI attacker in the box shoots without hesitating too long.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "base_values",
+   "type": "switch",
+   "default": 1,
+   "name": "Base values",
+   "text": "Uses SLKing's gameplay base values that all modules are tuned on.",
+   "restart": true,
+   "confirmed": true
+  },
+  {
+   "section": "HumanAI",
+   "key": "player_types",
+   "type": "switch",
+   "default": 1,
+   "name": "Player types",
+   "text": "Player types from CalcioM change runs and choices.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Defending AI",
+   "text": "Switches the whole part on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "level",
+   "type": "choice",
+   "default": 2,
+   "name": "Mistake level",
+   "text": "How often AI defenders make mistakes.",
+   "restart": false,
+   "choices": [
+    {
+     "value": 1,
+     "name": "Light"
+    },
+    {
+     "value": 2,
+     "name": "Medium"
+    },
+    {
+     "value": 3,
+     "name": "Strong"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "reaction",
+   "type": "switch",
+   "default": 1,
+   "name": "Reaction",
+   "text": "Defenders react slightly late to cuts and bursts.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "challenge",
+   "type": "switch",
+   "default": 1,
+   "name": "Late challenges",
+   "text": "Defenders sometimes challenge too late.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "slide_tackle",
+   "type": "switch",
+   "default": 1,
+   "name": "Late slide tackles",
+   "text": "Defenders sometimes slide too late.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "passing_lane",
+   "type": "switch",
+   "default": 1,
+   "name": "Passing lanes",
+   "text": "Defenders sometimes close the wrong passing lane.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "fatigue",
+   "type": "switch",
+   "default": 1,
+   "name": "Fatigue",
+   "text": "Tired defenders react later.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "nerves",
+   "type": "switch",
+   "default": 1,
+   "name": "Nerves",
+   "text": "Close final phases cause slightly more mistakes.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "feints",
+   "type": "switch",
+   "default": 1,
+   "name": "Feints",
+   "text": "Defenders fall for skill moves and fake shots more often.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "team_gap",
+   "type": "switch",
+   "default": 1,
+   "name": "Team gap",
+   "text": "Clearly weaker AI teams defend worse.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "respect",
+   "type": "switch",
+   "default": 1,
+   "name": "Respect",
+   "text": "Overmatched defenders give more room and tackle more roughly.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "passer_quality",
+   "type": "switch",
+   "default": 1,
+   "name": "Passer quality",
+   "text": "Good passers make defenders misjudge interceptions.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "driven_pass",
+   "type": "switch",
+   "default": 1,
+   "name": "Driven passes",
+   "text": "The opponent does not always control hard passes cleanly.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "attacker_type",
+   "type": "switch",
+   "default": 1,
+   "name": "Attacker type",
+   "text": "Defenders adapt to fast, strong or creative opponents.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "cover",
+   "type": "switch",
+   "default": 1,
+   "name": "Cover",
+   "text": "The second defender covers instead of going for the same man.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "deep_run",
+   "type": "switch",
+   "default": 1,
+   "name": "Runs in behind",
+   "text": "Weak defenders notice a run in behind later.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "clearance",
+   "type": "switch",
+   "default": 1,
+   "name": "Bad clearances",
+   "text": "Clearances sometimes go wrong under pressure.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "clearance_direction",
+   "type": "switch",
+   "default": 1,
+   "name": "Clearance direction",
+   "text": "Clearances go wide instead of straight up the middle.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "centre_backs",
+   "type": "switch",
+   "default": 1,
+   "name": "Centre-back pair",
+   "text": "One centre-back steps out, the other covers.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "team_shape",
+   "type": "switch",
+   "default": 1,
+   "name": "Team shape",
+   "text": "The opponent closes gaps while you have the ball.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "transition",
+   "type": "switch",
+   "default": 1,
+   "name": "After losing the ball",
+   "text": "Some players chase the ball, some pause, full-backs hurry back.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "midfield_pressing",
+   "type": "switch",
+   "default": 1,
+   "name": "Midfield pressing",
+   "text": "Ball winners close down, anchors hold their position.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "last_man_foul",
+   "type": "switch",
+   "default": 1,
+   "name": "Last man foul",
+   "text": "An aggressive defender may slide in as a last resort.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "tactical_foul",
+   "type": "switch",
+   "default": 1,
+   "name": "Tactical fouls",
+   "text": "Clever players now and then stop a counter with a foul.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "frustration",
+   "type": "switch",
+   "default": 1,
+   "name": "Frustration",
+   "text": "Defenders beaten again and again get annoyed.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "body_use",
+   "type": "switch",
+   "default": 1,
+   "name": "Body use",
+   "text": "Strong players look for contact, light ones avoid it.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "derby",
+   "type": "switch",
+   "default": 1,
+   "name": "Derbies",
+   "text": "Derbies and rivalries are played harder.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "derby_referee",
+   "type": "switch",
+   "default": 1,
+   "name": "Derby referee",
+   "text": "The referee lets light fouls go in a derby.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "chase_the_game",
+   "type": "switch",
+   "default": 1,
+   "name": "Chase the game",
+   "text": "A trailing AI team moves up late in the match.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "booked_careful",
+   "type": "switch",
+   "default": 1,
+   "name": "Careful when booked",
+   "text": "Booked AI players hardly look for contact.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "second_yellow",
+   "type": "slider",
+   "default": 15,
+   "name": "Second yellow",
+   "text": "Extra points a second yellow needs, 0 is as in the game.",
+   "restart": false,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "one_on_one_defending",
+   "type": "switch",
+   "default": 1,
+   "name": "One on one defending",
+   "text": "Defenders stand side-on and close the strong foot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "midfield_types",
+   "type": "switch",
+   "default": 1,
+   "name": "Midfield types",
+   "text": "Destroyers and anchors defend differently.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "light_contact",
+   "type": "switch",
+   "default": 0,
+   "name": "Light contact",
+   "text": "Good dribblers stumble less often on light contact.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "forward_pressing",
+   "type": "switch",
+   "default": 1,
+   "name": "Forward pressing",
+   "text": "Forwards press when the team tactics ask for it.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "player_types",
+   "type": "switch",
+   "default": 1,
+   "name": "Player types",
+   "text": "Player types and roles from CalcioM count in defence.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "hold_line",
+   "type": "switch",
+   "default": 0,
+   "name": "Hold the line",
+   "text": "The back line drops only as fast as needed after losing the ball.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "midfield_link",
+   "type": "switch",
+   "default": 0,
+   "name": "Midfield link",
+   "text": "Midfielders keep their distance to the back line.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "second_balls",
+   "type": "switch",
+   "default": 1,
+   "name": "Second balls",
+   "text": "AI players take the edge of the box for rebounds.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "second_balls_teammates",
+   "type": "switch",
+   "default": 1,
+   "name": "Second balls, your team",
+   "text": "Team-mates you do not control follow up on rebounds.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "pressing_moments",
+   "type": "switch",
+   "default": 0,
+   "name": "Pressing moments",
+   "text": "A team that waits deep still presses now and then.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "read_passes",
+   "type": "switch",
+   "default": 1,
+   "name": "Your team-mates read passes",
+   "text": "The best placed team-mate comes to meet the ball.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "read_passes_ai",
+   "type": "switch",
+   "default": 0,
+   "name": "AI teams read passes",
+   "text": "The same for AI teams.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "duel_values",
+   "type": "switch",
+   "default": 0,
+   "name": "Body duels by ratings",
+   "text": "Dribbling, balance and strength decide who stumbles.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "KeeperAI",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Goalkeepers",
+   "text": "Switches the whole part on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "level",
+   "type": "choice",
+   "default": 2,
+   "name": "Strength",
+   "text": "How much the goalkeeper's ratings count.",
+   "restart": false,
+   "choices": [
+    {
+     "value": 1,
+     "name": "Light"
+    },
+    {
+     "value": 2,
+     "name": "Normal"
+    },
+    {
+     "value": 3,
+     "name": "Strong"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "both_keepers",
+   "type": "switch",
+   "default": 1,
+   "name": "Both goalkeepers",
+   "text": "The same rules for your goalkeeper and the opponent's.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "parry",
+   "type": "switch",
+   "default": 1,
+   "name": "Parry",
+   "text": "Hard, difficult shots are parried instead of caught.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "positioning",
+   "type": "switch",
+   "default": 1,
+   "name": "Positioning",
+   "text": "Weak goalkeepers stand slightly wrong.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "real_save_rating",
+   "type": "slider",
+   "default": 0.7,
+   "name": "Real save rating",
+   "text": "How much the real rating counts for saves.",
+   "restart": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "count_only",
+   "type": "switch",
+   "default": 0,
+   "name": "Count only",
+   "text": "Parrying and positioning are only counted, nothing changes.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "KeeperAI",
+   "key": "parry_wide",
+   "type": "switch",
+   "default": 1,
+   "name": "Parry wide",
+   "text": "Good goalkeepers push the ball away from the goal.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "rebound_forward",
+   "type": "switch",
+   "default": 1,
+   "name": "Rebounds",
+   "text": "Weak goalkeepers let hard shots bounce forward.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "coming_out",
+   "type": "switch",
+   "default": 1,
+   "name": "Coming out",
+   "text": "Weak goalkeepers hesitate or come out too early.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "distribution",
+   "type": "switch",
+   "default": 1,
+   "name": "Distribution",
+   "text": "The AI goalkeeper builds up by his passing ability.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "sweeper",
+   "type": "switch",
+   "default": 1,
+   "name": "Sweeper keepers",
+   "text": "Sweeper keepers stand higher and come out earlier.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "player_types",
+   "type": "switch",
+   "default": 1,
+   "name": "Player types",
+   "text": "Goalkeeper types from CalcioM count.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "line_of_sight",
+   "type": "switch",
+   "default": 0,
+   "name": "Line of sight",
+   "text": "A covered goalkeeper sees the shot later.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "KeeperAI",
+   "key": "easy_catches",
+   "type": "switch",
+   "default": 0,
+   "name": "Easy catches",
+   "text": "Goalkeepers hold easy balls instead of punching them.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "KeeperAI",
+   "key": "claim_crosses",
+   "type": "switch",
+   "default": 0,
+   "name": "Claim crosses",
+   "text": "Tall goalkeepers come out for high crosses.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "KeeperAI",
+   "key": "read_one_on_ones",
+   "type": "switch",
+   "default": 1,
+   "name": "Read one on ones",
+   "text": "Goalkeepers read when to come out in a one on one.",
+   "restart": false,
+   "confirmed": true
+  }
+ ]
+}

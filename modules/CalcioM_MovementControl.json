@@ -1,0 +1,239 @@
+{
+ "format": 1,
+ "id": "calciom-movement-control",
+ "name": "CalcioM Movement & Control",
+ "version": "1.0.1",
+ "text": "Real pace, close control, softer motions and a player switch that follows the stick.",
+ "license": "free",
+ "parts": [
+  {
+   "name": "Dribbling",
+   "version": "0.2"
+  },
+  {
+   "name": "FluidMotion",
+   "version": "0.3"
+  },
+  {
+   "name": "PlayerSwitch",
+   "version": "0.2"
+  }
+ ],
+ "requires": {
+  "game": "Football Life 2027, checked by the bytes at every address before writing",
+  "sider": "7.4.1",
+  "sider_ini": {
+   "lua.enabled": "1",
+   "luajit.ext.enabled": "1"
+  }
+ },
+ "sider_ini_lines": [
+  "lua.module = \"CalcioM_MovementControl.lua\""
+ ],
+ "replaces": [
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_Dribbling.lua\"",
+   "files": [
+    "modules/CalcioM_Dribbling.lua",
+    "modules/CalcioM_Dribbling.ini"
+   ],
+   "ini_section": "Dribbling"
+  },
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_FluidMotion.lua\"",
+   "files": [
+    "modules/CalcioM_FluidMotion.lua",
+    "modules/CalcioM_FluidMotion.ini"
+   ],
+   "ini_section": "FluidMotion"
+  },
+  {
+   "sider_ini_line": "lua.module = \"CalcioM_PlayerSwitch.lua\"",
+   "files": [
+    "modules/CalcioM_PlayerSwitch.lua",
+    "modules/CalcioM_PlayerSwitch.ini"
+   ],
+   "ini_section": "PlayerSwitch"
+  }
+ ],
+ "files": [
+  {
+   "path": "modules/CalcioM_MovementControl.ini",
+   "size": 2132,
+   "sha256": "858801c73d1946df3bb116a1cb02c5a86cac39579e0033a5a1fc82922079be47",
+   "keep_user_values": true
+  },
+  {
+   "path": "modules/CalcioM_MovementControl.lua",
+   "size": 44208,
+   "sha256": "c4ef96ac14200ee9606540ea76ec53dcd958655263ddf344baa1bd0f063a7d40",
+   "keep_user_values": false
+  }
+ ],
+ "patches": [
+  {
+   "address": "0x140438854",
+   "length": 4
+  },
+  {
+   "address": "0x140438b3b",
+   "length": 4
+  },
+  {
+   "address": "0x1406e6268",
+   "length": 5
+  },
+  {
+   "address": "0x1406eac5e",
+   "length": 16
+  },
+  {
+   "address": "0x1406f9b3b",
+   "length": 12
+  },
+  {
+   "address": "0x1407b4671",
+   "length": 12
+  },
+  {
+   "address": "0x14092b4ef",
+   "length": 9
+  },
+  {
+   "address": "0x1425df230",
+   "length": 8
+  },
+  {
+   "address": "0x14260dd50",
+   "length": 8
+  }
+ ],
+ "game_files": [],
+ "changes": "Three modules instead of seven. The game plays as before, your old settings are taken over.",
+ "settings": [
+  {
+   "section": "Dribbling",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Dribbling",
+   "text": "Switches the whole part on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "Dribbling",
+   "key": "pace",
+   "type": "switch",
+   "default": 0,
+   "name": "Real pace",
+   "text": "Differences in pace show more, only slower players get slower.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "Dribbling",
+   "key": "acceleration",
+   "type": "switch",
+   "default": 0,
+   "name": "Real acceleration",
+   "text": "Differences in acceleration show more.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "Dribbling",
+   "key": "true_form",
+   "type": "switch",
+   "default": 0,
+   "name": "True form",
+   "text": "Both teams play with their real form on the highest difficulty.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "Dribbling",
+   "key": "close_control",
+   "type": "switch",
+   "default": 0,
+   "name": "Close control",
+   "text": "Weak dribblers push the ball further ahead.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "Dribbling",
+   "key": "lt_feints",
+   "type": "switch",
+   "default": 0,
+   "name": "Feints on LT",
+   "text": "Hold LT and a good dribbler feints by himself when attacked.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "FluidMotion",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Fluid motion",
+   "text": "Switches the whole part on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "FluidMotion",
+   "key": "level",
+   "type": "choice",
+   "default": 2,
+   "name": "Softness",
+   "text": "How soft the transitions between motions are.",
+   "restart": false,
+   "choices": [
+    {
+     "value": 1,
+     "name": "Light"
+    },
+    {
+     "value": 2,
+     "name": "Normal"
+    },
+    {
+     "value": 3,
+     "name": "Strong"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "section": "FluidMotion",
+   "key": "controlled_player",
+   "type": "switch",
+   "default": 0,
+   "name": "Also your player",
+   "text": "Softens the player you control as well.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "FluidMotion",
+   "key": "play_on",
+   "type": "switch",
+   "default": 0,
+   "name": "Play on after a stumble",
+   "text": "A player runs on sooner when the free ball lies in front of him.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "PlayerSwitch",
+   "key": "direct_stick",
+   "type": "switch",
+   "default": 0,
+   "name": "Direct stick switch",
+   "text": "The right stick picks the player it points at.",
+   "restart": false,
+   "confirmed": true
+  }
+ ]
+}

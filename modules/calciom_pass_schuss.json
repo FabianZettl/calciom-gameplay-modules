@@ -1,0 +1,1143 @@
+{
+ "format": 1,
+ "id": "calciom-passing-shooting",
+ "name": "CalcioM Passing, Shooting & Set Pieces",
+ "version": "2.25",
+ "text": "Driven passes, trivelas, chips, power shots and free kicks, corners and penalties with your own choice of technique.",
+ "license": "free",
+ "parts": [
+  {
+   "name": "PassingShooting",
+   "version": "2.25"
+  }
+ ],
+ "requires": {
+  "game": "Football Life 2027, checked by the bytes at every address before writing",
+  "sider": "7.4.1",
+  "sider_ini": {
+   "lua.enabled": "1",
+   "luajit.ext.enabled": "1"
+  }
+ },
+ "sider_ini_lines": [
+  "lua.module = \"calciom_pass_schuss.lua\""
+ ],
+ "replaces": [],
+ "files": [
+  {
+   "path": "modules/calciom_pass_schuss.ini",
+   "size": 11704,
+   "sha256": "3cfaa268a5b24db794df15a28ca86caac1aaf4eb4274979cb788cdf215a7a7de",
+   "keep_user_values": true
+  },
+  {
+   "path": "modules/calciom_pass_schuss.lua",
+   "size": 162520,
+   "sha256": "c7cac81ae27e57a269b041986f5220b1cce81b6e89d1f6d3f654a884447beee7",
+   "keep_user_values": false
+  }
+ ],
+ "patches": [
+  {
+   "address": "0x140518294",
+   "length": 7
+  },
+  {
+   "address": "0x140525f06",
+   "length": 5
+  },
+  {
+   "address": "0x1406e2fc0",
+   "length": 8
+  },
+  {
+   "address": "0x1406f0f70",
+   "length": 5
+  },
+  {
+   "address": "0x140717e03",
+   "length": 7
+  },
+  {
+   "address": "0x1407332a1",
+   "length": 5
+  },
+  {
+   "address": "0x140733e5c",
+   "length": 5
+  },
+  {
+   "address": "0x140733fa9",
+   "length": 5
+  },
+  {
+   "address": "0x140741375",
+   "length": 5
+  },
+  {
+   "address": "0x140742504",
+   "length": 5
+  },
+  {
+   "address": "0x140742661",
+   "length": 5
+  },
+  {
+   "address": "0x140782a48",
+   "length": 5
+  },
+  {
+   "address": "0x140782e62",
+   "length": 8
+  },
+  {
+   "address": "0x1407830d2",
+   "length": 5
+  },
+  {
+   "address": "0x1407831c4",
+   "length": 5
+  },
+  {
+   "address": "0x140874038",
+   "length": 5
+  },
+  {
+   "address": "0x1408aa608",
+   "length": 5
+  },
+  {
+   "address": "0x1408b9dba",
+   "length": 5
+  },
+  {
+   "address": "0x1408b9e2e",
+   "length": 5
+  },
+  {
+   "address": "0x1408bad04",
+   "length": 1
+  }
+ ],
+ "game_files": [],
+ "changes": "Positions at set pieces work for free kicks and penalties, techniques depend on ratings.",
+ "settings": [
+  {
+   "section": "",
+   "key": "enabled",
+   "type": "switch",
+   "default": 1,
+   "name": "Passing and shooting",
+   "text": "Switches the whole module on or off.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "driven",
+   "type": "switch",
+   "default": 1,
+   "name": "Driven passes",
+   "text": "Hard, flat passes and through balls.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "driven_factor",
+   "type": "slider",
+   "default": 1.4,
+   "name": "Driven pass speed",
+   "text": "How much faster a driven pass is.",
+   "restart": false,
+   "min": 1,
+   "max": 2,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "driven_roll_out",
+   "type": "switch",
+   "default": 1,
+   "name": "Driven pass rolls out",
+   "text": "The driven pass slows down like a normal pass.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "rt_a_run",
+   "type": "switch",
+   "default": 0,
+   "name": "Pass and go on driven pass",
+   "text": "The passer starts a run after a driven pass.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "chip",
+   "type": "switch",
+   "default": 1,
+   "name": "Chips",
+   "text": "Low chip and chip into space.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "chip_height",
+   "type": "slider",
+   "default": 0.9,
+   "name": "Chip height",
+   "text": "Height of the chip into space in metres.",
+   "restart": false,
+   "min": 0.3,
+   "max": 2.5,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "chip_low_height",
+   "type": "slider",
+   "default": 0.45,
+   "name": "Low chip height",
+   "text": "Height of the low chip in metres.",
+   "restart": false,
+   "min": 0.3,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "chip_pace",
+   "type": "slider",
+   "default": 0.6,
+   "name": "Chip pace",
+   "text": "Forward pace of the chip.",
+   "restart": false,
+   "min": 0.6,
+   "max": 1.2,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_on_target",
+   "type": "switch",
+   "default": 1,
+   "name": "Trivela on target",
+   "text": "Trivelas arrive on the line you aimed at.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curl_bonus",
+   "type": "slider",
+   "default": 0.25,
+   "name": "Curl bonus",
+   "text": "Extra curve for players with a high curl rating.",
+   "restart": false,
+   "min": 0,
+   "max": 0.5,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_pass_power",
+   "type": "slider",
+   "default": 0.89,
+   "name": "Trivela pass power",
+   "text": "Power of low trivela passes compared to a normal pass.",
+   "restart": false,
+   "min": 0.7,
+   "max": 1,
+   "step": 0.01,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "skill_own_team",
+   "type": "switch",
+   "default": 1,
+   "name": "Special passes by ability, you",
+   "text": "Your special passes depend on the passer's ability.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "skill_ai",
+   "type": "switch",
+   "default": 1,
+   "name": "Special passes by ability, AI",
+   "text": "The curve of the AI's special passes depends on ability.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_pass",
+   "type": "switch",
+   "default": 1,
+   "name": "Trivela pass",
+   "text": "Passes with the outside of the foot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_cross",
+   "type": "switch",
+   "default": 1,
+   "name": "Trivela cross",
+   "text": "Crosses with the outside of the foot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_shot",
+   "type": "switch",
+   "default": 1,
+   "name": "Trivela shot",
+   "text": "Shots with the outside of the foot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curve_pass",
+   "type": "slider",
+   "default": 21,
+   "name": "Curve, trivela pass",
+   "text": "Strength of the curve on trivela passes.",
+   "restart": false,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curve_cross",
+   "type": "slider",
+   "default": 12,
+   "name": "Curve, trivela cross",
+   "text": "Strength of the curve on trivela crosses.",
+   "restart": false,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curve_shot",
+   "type": "slider",
+   "default": 20,
+   "name": "Curve, trivela shot",
+   "text": "Strength of the curve on trivela shots.",
+   "restart": false,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_shot_power",
+   "type": "slider",
+   "default": 0.9,
+   "name": "Trivela shot power",
+   "text": "Power of the trivela shot compared to a normal shot.",
+   "restart": false,
+   "min": 0.7,
+   "max": 1,
+   "step": 0.01,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_animation",
+   "type": "choice",
+   "default": 2,
+   "name": "Outside foot animation",
+   "text": "The player visibly uses the outside of the foot.",
+   "restart": false,
+   "choices": [
+    {
+     "value": 0,
+     "name": "Off"
+    },
+    {
+     "value": 1,
+     "name": "Normal kicks"
+    },
+    {
+     "value": 2,
+     "name": "Also on the run"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "trivela_spin_without_animation",
+   "type": "slider",
+   "default": 0.3,
+   "name": "Curve without animation",
+   "text": "Share of the curve when the game has no matching animation.",
+   "restart": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curled_ball",
+   "type": "switch",
+   "default": 1,
+   "name": "Curled through ball",
+   "text": "Through balls with curve.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "curve_curled_ball",
+   "type": "slider",
+   "default": 8,
+   "name": "Curve, curled through ball",
+   "text": "Strength of the curve on curled through balls.",
+   "restart": false,
+   "min": 0,
+   "max": 14,
+   "step": 1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "high_through_ball",
+   "type": "switch",
+   "default": 1,
+   "name": "High through ball",
+   "text": "A steeper high through ball.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "high_factor",
+   "type": "slider",
+   "default": 1.15,
+   "name": "High through ball, steepness",
+   "text": "How much steeper the high through ball is.",
+   "restart": false,
+   "min": 1,
+   "max": 1.4,
+   "step": 0.05,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "power",
+   "type": "switch",
+   "default": 1,
+   "name": "Power shot",
+   "text": "A harder shot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "power_low",
+   "type": "switch",
+   "default": 1,
+   "name": "Low power shot",
+   "text": "A hard shot along the ground.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "power_factor",
+   "type": "slider",
+   "default": 1.35,
+   "name": "Power shot speed",
+   "text": "How much faster the power shot is.",
+   "restart": false,
+   "min": 1,
+   "max": 1.6,
+   "step": 0.05,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "power_header",
+   "type": "switch",
+   "default": 1,
+   "name": "Power header",
+   "text": "A harder header, depending on the heading rating.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "low_shot",
+   "type": "switch",
+   "default": 1,
+   "name": "Low shot",
+   "text": "A shot along the ground.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "finesse_curve",
+   "type": "slider",
+   "default": 1.8,
+   "name": "Finesse curve",
+   "text": "Curve of the finesse shot, 1 is as in the game.",
+   "restart": false,
+   "min": 1,
+   "max": 3,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "low_finesse",
+   "type": "switch",
+   "default": 1,
+   "name": "Low finesse shot",
+   "text": "A low finesse shot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "low_finesse_curve",
+   "type": "slider",
+   "default": 2.2,
+   "name": "Low finesse curve",
+   "text": "Curve of the low finesse shot.",
+   "restart": false,
+   "min": 1,
+   "max": 3,
+   "step": 0.1,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "low_angle",
+   "type": "slider",
+   "default": 2.5,
+   "name": "Low shot angle",
+   "text": "Launch angle of low shots in degrees.",
+   "restart": false,
+   "min": 0.6,
+   "max": 6.8,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_techniques",
+   "type": "switch",
+   "default": 1,
+   "name": "AI uses the techniques",
+   "text": "The AI opponent can use the same techniques.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_frequency",
+   "type": "slider",
+   "default": 1.0,
+   "name": "AI technique frequency",
+   "text": "How often the AI uses them.",
+   "restart": false,
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_trivela_pass",
+   "type": "switch",
+   "default": 1,
+   "name": "AI trivela pass",
+   "text": "The AI can play trivela passes.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_trivela_cross",
+   "type": "switch",
+   "default": 1,
+   "name": "AI trivela cross",
+   "text": "The AI can play trivela crosses.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_trivela_shot",
+   "type": "switch",
+   "default": 1,
+   "name": "AI trivela shot",
+   "text": "The AI can shoot with the outside of the foot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_driven_pass",
+   "type": "switch",
+   "default": 1,
+   "name": "AI driven pass",
+   "text": "The AI can play driven passes.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_driven_through",
+   "type": "switch",
+   "default": 1,
+   "name": "AI driven through ball",
+   "text": "The AI can play driven through balls.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_chip",
+   "type": "switch",
+   "default": 1,
+   "name": "AI chip",
+   "text": "The AI can play chips.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_power",
+   "type": "switch",
+   "default": 1,
+   "name": "AI power shot",
+   "text": "The AI can use the power shot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "knuckleball",
+   "type": "switch",
+   "default": 0,
+   "name": "Knuckleball",
+   "text": "Your power shots from distance can flutter.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_knuckleball",
+   "type": "switch",
+   "default": 0,
+   "name": "AI knuckleball",
+   "text": "The AI's power shots from distance can flutter.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "curled_cross",
+   "type": "switch",
+   "default": 0,
+   "name": "Curled cross",
+   "text": "A normal cross with a clear curve.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "curve_curled_cross",
+   "type": "slider",
+   "default": 12,
+   "name": "Curve, curled cross",
+   "text": "Strength of the curve on curled crosses.",
+   "restart": false,
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "early_cross",
+   "type": "switch",
+   "default": 0,
+   "name": "Early cross",
+   "text": "A faster, flatter cross.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "early_cross_speed",
+   "type": "slider",
+   "default": 1.15,
+   "name": "Early cross speed",
+   "text": "How much faster the early cross is.",
+   "restart": false,
+   "min": 1,
+   "max": 1.35,
+   "step": 0.01,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "curve_early_cross",
+   "type": "slider",
+   "default": 5,
+   "name": "Curve, early cross",
+   "text": "Strength of the curve on early crosses.",
+   "restart": false,
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_free_kicks",
+   "type": "switch",
+   "default": 0,
+   "name": "AI free kick techniques",
+   "text": "AI takers also use laces, knuckleball and topspin.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_corners",
+   "type": "switch",
+   "default": 0,
+   "name": "AI corner techniques",
+   "text": "AI corners are normal, driven, high or curled.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "own_free_kicks",
+   "type": "switch",
+   "default": 1,
+   "name": "Your free kick techniques",
+   "text": "Laces, knuckleball and topspin with extra buttons.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "own_corners",
+   "type": "switch",
+   "default": 0,
+   "name": "Your corner techniques",
+   "text": "More curve, driven or high corners with extra buttons.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_under_the_wall",
+   "type": "switch",
+   "default": 0,
+   "name": "AI under the wall",
+   "text": "The AI sometimes shoots under a jumping wall.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_free_kick_lob",
+   "type": "switch",
+   "default": 0,
+   "name": "AI free kick lob",
+   "text": "The AI lobs the ball when the goalkeeper stands wrong.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_free_kick_around_the_wall",
+   "type": "switch",
+   "default": 0,
+   "name": "AI around the wall",
+   "text": "The AI bends the ball low around the wall.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "own_under_the_wall",
+   "type": "switch",
+   "default": 1,
+   "name": "Your shot under the wall",
+   "text": "A low free kick under the wall.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "wall_jumps_earlier",
+   "type": "switch",
+   "default": 0,
+   "name": "Wall jumps earlier",
+   "text": "The wall jumps around the kick, at every free kick.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "own_outside_free_kick",
+   "type": "switch",
+   "default": 0,
+   "name": "Your outside foot free kick",
+   "text": "A free kick with the outside of the foot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_outside_free_kick",
+   "type": "switch",
+   "default": 0,
+   "name": "AI outside foot free kick",
+   "text": "Good AI takers sometimes use the outside of the foot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "own_free_kick_position",
+   "type": "switch",
+   "default": 1,
+   "name": "Your free kick position",
+   "text": "Choose where the taker stands at a free kick.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_free_kick_position",
+   "type": "switch",
+   "default": 0,
+   "name": "AI free kick position",
+   "text": "The AI chooses its position at free kicks.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "own_penalty_position",
+   "type": "switch",
+   "default": 0,
+   "name": "Your penalty position",
+   "text": "Choose where the taker stands at a penalty.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_penalty_position",
+   "type": "switch",
+   "default": 0,
+   "name": "AI penalty position",
+   "text": "The AI chooses its position at penalties.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "own_corner_position",
+   "type": "switch",
+   "default": 0,
+   "name": "Your corner position",
+   "text": "Choose where the taker stands at a corner.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "ai_corner_position",
+   "type": "switch",
+   "default": 0,
+   "name": "AI corner position",
+   "text": "The AI chooses its position at corners.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_driven_pass",
+   "type": "key",
+   "default": "RT+A",
+   "name": "Button: driven pass",
+   "text": "Extra buttons for the driven pass.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_trivela_pass",
+   "type": "key",
+   "default": "LT+A",
+   "name": "Button: trivela pass",
+   "text": "Extra buttons for the trivela pass.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_low_chip",
+   "type": "key",
+   "default": "A A",
+   "name": "Button: low chip",
+   "text": "Double tap for the low chip.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_driven_through",
+   "type": "key",
+   "default": "LT+Y",
+   "name": "Button: driven through ball",
+   "text": "Extra buttons for the driven through ball.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_curled_ball",
+   "type": "key",
+   "default": "LT+RT+Y",
+   "name": "Button: curled through ball",
+   "text": "Extra buttons for the curled through ball.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_high_through_ball",
+   "type": "key",
+   "default": "LB+RT+Y",
+   "name": "Button: high through ball",
+   "text": "Extra buttons, LB is needed.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_chip",
+   "type": "key",
+   "default": "Y Y",
+   "name": "Button: chip",
+   "text": "Double tap for the chip into space.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_trivela_cross",
+   "type": "key",
+   "default": "LT+B",
+   "name": "Button: trivela cross",
+   "text": "Extra buttons for the trivela cross.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_curled_cross",
+   "type": "key",
+   "default": "RT+B",
+   "name": "Button: curled cross",
+   "text": "Extra buttons for the curled cross.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_early_cross",
+   "type": "key",
+   "default": "LB+B",
+   "name": "Button: early cross",
+   "text": "Extra buttons for the early cross.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_trivela_shot",
+   "type": "key",
+   "default": "LT+X",
+   "name": "Button: trivela shot",
+   "text": "Extra buttons for the trivela shot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_power",
+   "type": "key",
+   "default": "LT+RT+X",
+   "name": "Button: power shot",
+   "text": "Extra buttons for the power shot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_power_low",
+   "type": "key",
+   "default": "LT+RT+X X",
+   "name": "Button: low power shot",
+   "text": "Extra buttons and double tap for the low power shot.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_low_shot",
+   "type": "key",
+   "default": "X X",
+   "name": "Button: low shot",
+   "text": "Double tap for the low shot.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_low_finesse",
+   "type": "key",
+   "default": "RT+X X",
+   "name": "Button: low finesse shot",
+   "text": "Extra buttons and double tap, RT is needed.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_free_kick_laces",
+   "type": "key",
+   "default": "LT+RT+X",
+   "name": "Button: free kick with the laces",
+   "text": "Extra buttons at free kicks, no double tap.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_free_kick_knuckleball",
+   "type": "key",
+   "default": "LT+X",
+   "name": "Button: free kick knuckleball",
+   "text": "Extra buttons at free kicks, no double tap.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_free_kick_topspin",
+   "type": "key",
+   "default": "RB+X",
+   "name": "Button: free kick topspin",
+   "text": "Extra buttons at free kicks, no double tap.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_free_kick_under_the_wall",
+   "type": "key",
+   "default": "RT+RB+X",
+   "name": "Button: under the wall",
+   "text": "Extra buttons at free kicks, no double tap.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_free_kick_outside",
+   "type": "key",
+   "default": "LT+RB+X",
+   "name": "Button: outside foot free kick",
+   "text": "Extra buttons at free kicks, no double tap.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_position_right",
+   "type": "modifiers",
+   "default": "LT+RB",
+   "name": "Buttons: position right",
+   "text": "At least two extra buttons, no main button.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_position_left",
+   "type": "modifiers",
+   "default": "LT+LB",
+   "name": "Buttons: position left",
+   "text": "At least two extra buttons, no main button.",
+   "restart": false,
+   "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "key_corner_driven",
+   "type": "key",
+   "default": "LB+B",
+   "name": "Button: driven corner",
+   "text": "Extra buttons at corners, no double tap.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_corner_high",
+   "type": "key",
+   "default": "RB+B",
+   "name": "Button: high corner",
+   "text": "Extra buttons at corners, no double tap.",
+   "restart": false,
+   "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "key_corner_curve",
+   "type": "key",
+   "default": "RT+B",
+   "name": "Button: curled corner",
+   "text": "Extra buttons at corners, no double tap.",
+   "restart": false,
+   "confirmed": false
+  }
+ ]
+}

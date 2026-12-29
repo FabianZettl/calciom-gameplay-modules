@@ -2,6 +2,43 @@
 
 Every module has its own version. "Tested offline" means: checked against the game code, not in a match.
 
+## Football AI
+
+*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. Tested offline: it does exactly the same as the three single modules.*
+
+- **1.0.1** HumanAI 2.31, DefensiveAI 2.21 and KeeperAI 2.8 in one module, since release 1.3.0:
+  - One module and one ini instead of three. Your old values are taken over at the first start.
+  - Fixed: after changing your team in the controller menu after kick-off, the AI modules come back after about ten seconds of play.
+  - Body duels depend on the players: a strong dribbler stumbles less often, a weak defender can bounce off him. The same for both teams. New setting: `duel_values` (off).
+
+## Movement & Control
+
+*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. `play_on` and Player Switch with two people on one team are not confirmed in a match.*
+
+- **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
+  - One module and one ini instead of three. Your old values are taken over at the first start.
+  - After a stumble players run on sooner if the ball lies in front of them. New setting: `play_on` (off).
+  - Fixed: false alarm "STOPPED INSIDE OUR CODE" in `sider.log`.
+
+## Passing, Shooting & Set Pieces
+
+*Test status: 28 free kicks in training: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. Not seen in the game yet: knuckleball free kicks in this version, penalties and corners from another position, the new AI free kicks. A full match has not been tested yet.*
+
+Known issue: from far inside and from the outside the curve is still missing. These free kicks fly like normal shots and can hit the wall more often. A fix is coming.
+
+- **2.25** All changes since 2.18, when the module was called Passes and Shots:
+  - Free kicks from four positions: hold LT and tap RB or LB, let go of LT, then shoot. New setting: `own_free_kick_position` (on).
+  - Free kick techniques are on now: laces, topspin and knuckleball (`own_free_kicks`), and as an experiment the low shot under the wall (`own_under_the_wall`).
+  - Walls jump around the kick instead of after it, for you and the AI. New setting: `wall_jumps_earlier` (off).
+  - Positions for penalties and corners, and all positions for the AI. New settings: `own_penalty_position`, `own_corner_position` and the `ai_` versions (off).
+  - Free kick with the outside of the foot, LT+RB+X. New settings: `own_outside_free_kick`, `ai_outside_free_kick` (off).
+  - AI free kicks over or around the wall. New settings: `ai_free_kick_lob`, `ai_free_kick_around_the_wall` (off).
+  - Fixed: after changing your team in the controller menu after kick-off, the AI team gets the module back after about ten seconds of play.
+
+# Before 2.0.0
+
+The seven single modules.
+
 ## HumanAI
 
 *Test status: Ran in two full matches without errors. The clear chance shot and the corner tasks are tested offline only. If you change your team in the controller menu after kick-off, the AI plays like in the original for that match.*
