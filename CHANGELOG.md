@@ -4,8 +4,15 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: 1.2.0 ran in one full match (Bayern vs Elversberg) without a module error. 1.3.0 was tuned in simulations: dynamic difficulty over series of made-up matches, the changes in front of goal in rebuilt situations.*
+*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations.*
 
+Known issue: the AI still plays very few high crosses.
+
+- **1.4.0** HumanAI 2.37, DefensiveAI 2.25, KeeperAI 2.10. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
+  - Goalkeepers try to catch slow balls close to the body first instead of parrying them, if no opponent is near. The old rule came in too late and never kicked in in the match logs. Same for both keepers, hard shots are unchanged: `easy_catches_first`, needs `easy_catches`. `sider.log` shows why an easy ball was held or not.
+  - Full-backs turn earlier when you sprint down the wing, run along on the inside and go for the ball if you push it too far ahead. A second defender covers. Weak defenders still get beaten, no extra speed: `wide_sprints`.
+  - With space on the wing the AI plays it low to a free man in the box. If nobody is free, it goes to the byline or cuts inside, depending on the player: `wide_play`.
+  - The AI looks further ahead and turns away from opponents earlier, the fix in 1.3.0 was not enough: `avoid_earlier`, needs `avoid_opponents`.
 - **1.3.0** HumanAI 2.36, DefensiveAI 2.24, KeeperAI 2.8. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - Dynamic difficulty: if you keep doing better than the strength of both teams suggests, opponents slowly get better over several matches, and it goes back if you do worse. They make fewer of our extra passing and defending mistakes and go forward more. Never easier than the level you set, and clearly weaker teams only get a small part. Ratings, pace and shots stay: `dynamic_difficulty`, `dynamic_difficulty_max`.
   - Each difficulty level has its own progress, saved after minute 90 in `modules/CalcioM_Difficulty.txt`. Delete the file to start again.

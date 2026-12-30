@@ -67,6 +67,8 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       ai_error_pass_side = 1.6
       ai_error_pass_height = 1.6
       team_gap_passes = 0.20
+      avoid_earlier = 1
+      wide_play = 1
       [DefensiveAI]
       fewer_overhead_clearances = 1
       hold_line = 1
@@ -79,9 +81,11 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       duel_values = 1
       light_contact = 1
       pressing_moments = 1
+      wide_sprints = 1
       [KeeperAI]
       easy_catches = 1
       claim_crosses = 1
+      easy_catches_first = 1
 
    CalcioM_MovementControl.ini
       [Dribbling]
