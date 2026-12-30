@@ -2,21 +2,21 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.4.0",
+ "version": "1.5.0",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.37"
+   "version": "2.38"
   },
   {
    "name": "DefensiveAI",
-   "version": "2.25"
+   "version": "2.26"
   },
   {
    "name": "KeeperAI",
-   "version": "2.10"
+   "version": "2.11"
   }
  ],
  "requires": {
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 31996,
-   "sha256": "bad1e6225bf62c1dfba4c086994079ce83319bad978d243d7ef41f571114f1d1",
+   "size": 32594,
+   "sha256": "b3edc694cec9ceff2b24a736e6ff26e79ad1a07075ba2ef4582daa7e9fcb8ef9",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 573970,
-   "sha256": "b36dded89c94574b88e80b1fc077b4297df6ada3992aecd76562c5e7b53bb774",
+   "size": 582622,
+   "sha256": "944faa5035b76f82c3c86d415a42ed43e58702ac9e805edabedceb1ee14cef9a",
    "keep_user_values": false
   }
  ],
@@ -1027,6 +1027,36 @@
    "default": 1,
    "name": "More purpose near goal",
    "text": "Near the goal the AI looks for a free team-mate in a clearly better position before it plays sideways or back or shoots from distance, and gets more players into the box. Long shots stay for players who can hit them, or when there is nothing else. Much less often under pressure. Ratings, shots and passes stay as they are.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "stronger_on_top_levels",
+   "type": "switch",
+   "default": 1,
+   "name": "Stronger on the top levels",
+   "text": "From Top Player up, in three steps to Legend: the AI makes fewer of our extra mistakes, reads the game better and plays its own style more clearly. Never more accurate than the game itself. Below Top Player nothing changes.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "stronger_on_top_levels_strength",
+   "type": "slider",
+   "default": 1.0,
+   "name": "Stronger: how much",
+   "text": "1 = as built, 0 = off.",
+   "restart": false,
+   "min": 0,
+   "max": 1,
+   "step": 0.1
+  },
+  {
+   "section": "HumanAI",
+   "key": "finish_runs",
+   "type": "switch",
+   "default": 1,
+   "name": "Finish runs in behind",
+   "text": "Once the ball forward has been played, the striker keeps running instead of stopping at the offside line.",
    "restart": false
   },
   {

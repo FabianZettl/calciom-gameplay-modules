@@ -4,10 +4,14 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations.*
+*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations.*
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.5.0** HumanAI 2.38, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
+  - The AI gets harder on the higher levels. Of the mistakes our modules add, 65 percent are left on Top Player, 30 on Superstar and 5 on Legend. Below Top Player nothing changes. This covers passing, shooting, late challenges, slow reactions and goalkeepers, also your own keeper: `stronger_on_top_levels`, `stronger_on_top_levels_strength`.
+  - On these levels the AI also sees the free man and gets into the box more often, and every team plays its own style more clearly. No extra pace or ratings, and never more accurate than the original game.
+  - Fixed: attackers stopped their run in behind although the pass was already played and they were onside. Also for your team-mates: `finish_runs`.
 - **1.4.0** HumanAI 2.37, DefensiveAI 2.25, KeeperAI 2.10. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - Goalkeepers try to catch slow balls close to the body first instead of parrying them, if no opponent is near. The old rule came in too late and never kicked in in the match logs. Same for both keepers, hard shots are unchanged: `easy_catches_first`, needs `easy_catches`. `sider.log` shows why an easy ball was held or not.
   - Full-backs turn earlier when you sprint down the wing, run along on the inside and go for the ball if you push it too far ahead. A second defender covers. Weak defenders still get beaten, no extra speed: `wide_sprints`.
