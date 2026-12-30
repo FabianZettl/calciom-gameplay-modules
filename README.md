@@ -8,7 +8,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.2.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings |
+| Football AI | 1.3.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. Dynamic difficulty adjusts slowly to how you play |
 | Movement & Control | 1.0.2 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
 | Passing, Shooting & Set Pieces | 2.26 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
@@ -16,11 +16,11 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 **Keeping your old `.ini` files?** Your values stay, so newer functions stay off. [INSTALL.txt](INSTALL.txt) lists the lines to turn them on.
 
-**Test status:** the three modules ran in one full match without a module error (Bayern vs Elversberg). That is only one match. Each function has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
+**Test status:** release 2.1.0 ran in one full match without a module error (Bayern vs Elversberg). That is only one match. Dynamic difficulty and the changes in front of goal in 2.2.0 were tuned in simulations. Each function has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
 **Known issue:** the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
 
-**Player types and team profiles:** they come from CalcioM. Without them everybody plays by attributes, playing style and the tactics in the game. Team profiles need a later CalcioM version.
+**Player types and team profiles:** they come from CalcioM. Without them everybody plays by attributes, playing style and the tactics in the game. Team profiles need CalcioM 2.4.1.
 
 ## Requirements
 
@@ -39,7 +39,11 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 
 | You want | Change |
 |---|---|
-| AI passes and shots miss more or less often | `level` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| AI passes miss more or less often | `ai_error_pass_side` and `ai_error_pass_height` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| AI shots miss more or less often | `level` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| No dynamic difficulty, or less of it | `dynamic_difficulty = 0`, or a lower `dynamic_difficulty_max`, in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| Dynamic difficulty starts again | Close the game and delete `modules\CalcioM_Difficulty.txt` |
+| The AI in front of goal as before 2.2.0 | `final_third = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | Defenders easier or harder to beat | `level` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
 | Fewer rebounds | `level` or `parry = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
 | Your own goalkeeper as in the original | `both_keepers = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |

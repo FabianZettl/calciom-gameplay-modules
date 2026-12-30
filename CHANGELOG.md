@@ -4,8 +4,15 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: one full match (Bayern vs Elversberg) without a module error. Turning away from an opponent in front (`avoid_opponents`) did not kick in once. Team profiles need the next CalcioM version.*
+*Test status: 1.2.0 ran in one full match (Bayern vs Elversberg) without a module error. 1.3.0 was tuned in simulations: dynamic difficulty over series of made-up matches, the changes in front of goal in rebuilt situations.*
 
+- **1.3.0** HumanAI 2.36, DefensiveAI 2.24, KeeperAI 2.8. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
+  - Dynamic difficulty: if you keep doing better than the strength of both teams suggests, opponents slowly get better over several matches, and it goes back if you do worse. They make fewer of our extra passing and defending mistakes and go forward more. Never easier than the level you set, and clearly weaker teams only get a small part. Ratings, pace and shots stay: `dynamic_difficulty`, `dynamic_difficulty_max`.
+  - Each difficulty level has its own progress, saved after minute 90 in `modules/CalcioM_Difficulty.txt`. Delete the file to start again.
+  - Near the goal the AI looks for a free team-mate in a better position before it plays sideways or back or shoots from distance, and more players get into the box. Much less under pressure: `final_third`.
+  - Fixed: the AI did not react to defenders who were backing off, so it kept running into them (`avoid_opponents`).
+  - Attacking midfielders go wider if the coach wants wing play: `team_profiles`, needs CalcioM 2.4.1.
+  - New defaults: `ai_error_pass_side` and `ai_error_pass_height` 1.6 (was 1.8), `team_gap_passes` 0.20 (was 0.35). With these two pass values set, `level` no longer changes the passing error. Put a `;` in front of them to let `level` decide again.
 - **1.2.0** HumanAI 2.33, DefensiveAI 2.23, KeeperAI 2.8. Everything new is on by default and has its own switch. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - More dangerous going forward, depending on team strength, tactics, score, time left, home or away: `attack_drive`, `attack_drive_strength`. Simple free passes are safer. Under pressure the AI still loses the ball as before.
   - One-twos, cutbacks from the byline, and low or high crosses depending on who is in the box: `one_two`, `cutback`, `cross_height`.

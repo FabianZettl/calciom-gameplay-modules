@@ -1,7 +1,7 @@
 CalcioM Real Football Intelligence
 For SP Football Life 2027 (27.1.2), Sider 7.4.1
 
-UPDATE FROM 2.0.x
+UPDATE FROM 2.x
 Close the game and Sider and replace the .lua and .json files in SiderAddons\modules. The lines in sider.ini stay as they are.
 Take the new .ini files too to have everything on, or keep yours and see KEEPING YOUR OLD INI FILES below.
 
@@ -24,7 +24,7 @@ Seven modules are now three, so sider.ini has to change.
 Your old values stay, so newer functions stay off. See KEEPING YOUR OLD INI FILES below.
 
 KEEPING YOUR OLD INI FILES
-To turn the newer functions on, set these lines to 1 and add the ones that are missing. New installs have them on.
+To turn the newer functions on, set these lines as shown and add the ones that are missing. If a line is already there, change it instead of adding a second one (a ; in front of it has to go). New installs have them on.
 
    calciom_pass_schuss.ini
       own_free_kick_position = 1
@@ -61,6 +61,12 @@ To turn the newer functions on, set these lines to 1 and add the ones that are m
       attack_drive = 1
       avoid_opponents = 1
       team_profiles = 1
+      final_third = 1
+      dynamic_difficulty = 1
+      dynamic_difficulty_max = 1.0
+      ai_error_pass_side = 1.6
+      ai_error_pass_height = 1.6
+      team_gap_passes = 0.20
       [DefensiveAI]
       fewer_overhead_clearances = 1
       hold_line = 1
@@ -104,7 +110,7 @@ Load every module only once. Do not combine them with other modules that change 
 
 REMOVE
 Close the game and Sider. Delete the module's line from sider.ini and its files from SiderAddons\modules
-(Football AI: also CalcioM_Derbies.txt and the folder CalcioM_BaseValues).
+(Football AI: also CalcioM_Derbies.txt, CalcioM_Difficulty.txt and the folder CalcioM_BaseValues).
 The exe is never changed, so nothing else has to be restored.
 
 CREDITS
