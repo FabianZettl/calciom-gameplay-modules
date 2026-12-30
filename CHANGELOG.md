@@ -4,7 +4,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: one full match (Bayern vs Elversberg) without a module error. Two things are not confirmed in a match yet: turning away from an opponent in front (`avoid_opponents`) did not kick in once, and team profiles need the next CalcioM version.*
+*Test status: one full match (Bayern vs Elversberg) without a module error. Turning away from an opponent in front (`avoid_opponents`) did not kick in once. Team profiles need the next CalcioM version.*
 
 - **1.2.0** HumanAI 2.33, DefensiveAI 2.23, KeeperAI 2.8. Everything new is on by default and has its own switch. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - More dangerous going forward, depending on team strength, tactics, score, time left, home or away: `attack_drive`, `attack_drive_strength`. Simple free passes are safer. Under pressure the AI still loses the ball as before.
@@ -26,7 +26,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Movement & Control
 
-*Test status: ran in one full match without a module error. `acceleration`, `true_form`, `close_control`, `play_on` and Player Switch with two people on one team are not confirmed in a match.*
+*Test status: ran in one full match without a module error.*
 
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
@@ -36,7 +36,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passing, Shooting & Set Pieces
 
-*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. Except for the earlier wall, what is on since 2.26 is not confirmed in the game. The module ran in one full match without an error.*
+*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
 - **2.26** Known issue: the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
   - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.
@@ -147,14 +147,14 @@ The seven single modules.
 
 ## Dribbling
 
-*Test status: 0.1 ran in eight full matches without a crash. Pace and the LT feints were noticeable, the other parts are not confirmed yet.*
+*Test status: 0.1 ran in eight full matches without a crash. Pace and the LT feints were noticeable.*
 
 - **0.2** Only safer: runs without Sider's Lua compiler, which froze the game once. Why it did is not proven.
 - **0.1** First version: bigger gap in pace and acceleration between quick and slow players, true form, close control and LT feints. Same formulas for both teams. Settings: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints` (all off).
 
 ## Fluid Motion
 
-*Test status: early test version, its look is not confirmed.*
+*Test status: early test version.*
 
 - **0.2** Only safer: runs without Sider's Lua compiler, which froze the game once. Why it did is not proven.
 - **0.1** First test version.

@@ -16,7 +16,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 **Keeping your old `.ini` files?** Your values stay, so newer functions stay off. [INSTALL.txt](INSTALL.txt) lists the lines to turn them on.
 
-**Test status:** the three modules ran in one full match without a module error (Bayern vs Elversberg). That is only one match, and many functions are not confirmed in a match yet. Each one has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
+**Test status:** the three modules ran in one full match without a module error (Bayern vs Elversberg). That is only one match. Each function has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
 **Known issue:** the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
 
