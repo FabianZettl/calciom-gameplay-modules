@@ -1,7 +1,7 @@
 CalcioM Real Football Intelligence
 For SP Football Life 2027 (27.1.2), Sider 7.4.1
 
-UPDATE FROM 2.0.0
+UPDATE FROM 2.0.x
 Close the game and Sider and replace the .lua and .json files in SiderAddons\modules. The lines in sider.ini stay as they are.
 Take the new .ini files too to have everything on, or keep yours and see KEEPING YOUR OLD INI FILES below.
 
@@ -50,7 +50,26 @@ To turn the newer functions on, set these lines to 1 and add the ones that are m
       ai_corner_position = 1
 
    CalcioM_FootballAI.ini
+      [HumanAI]
+      cutback = 1
+      one_two = 1
+      open_space = 1
+      type_pairs = 1
+      second_role = 1
+      cross_height = 1
+      tactics_attack = 1
+      attack_drive = 1
+      avoid_opponents = 1
+      team_profiles = 1
       [DefensiveAI]
+      fewer_overhead_clearances = 1
+      hold_line = 1
+      midfield_link = 1
+      full_back_roles = 1
+      defence_chief = 1
+      aerial_duels = 1
+      tactics_defence = 1
+      team_profiles = 1
       duel_values = 1
       light_contact = 1
       pressing_moments = 1

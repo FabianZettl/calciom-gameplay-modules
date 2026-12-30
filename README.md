@@ -8,7 +8,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.0.2 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings |
+| Football AI | 1.2.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings |
 | Movement & Control | 1.0.2 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
 | Passing, Shooting & Set Pieces | 2.26 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
@@ -16,11 +16,11 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 **Keeping your old `.ini` files?** Your values stay, so newer functions stay off. [INSTALL.txt](INSTALL.txt) lists the lines to turn them on.
 
-**Test status:** free kicks were tested in training with 28 shots. A full match with the three merged modules has not been tested yet, and most functions that are on since 2.0.1 are not confirmed in a match. Each one has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
+**Test status:** the three modules ran in one full match without a module error (Bayern vs Elversberg). That is only one match, and many functions are not confirmed in a match yet. Each one has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
-**Known issue:** free kicks with the outside of the foot from the side still often fly like a normal shot. The fix in this version does not solve it yet.
+**Known issue:** the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
 
-**Player types:** they are set in CalcioM. Without them everybody plays by attributes and playing style.
+**Player types and team profiles:** they come from CalcioM. Without them everybody plays by attributes, playing style and the tactics in the game. Team profiles need a later CalcioM version.
 
 ## Requirements
 
@@ -59,6 +59,8 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | Body duels as in the original | `duel_values = 0`, `light_contact = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
 | Keepers stay in for high crosses | `claim_crosses = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
 | Keepers do not read one on ones | `read_one_on_ones = 0` in `CalcioM_FootballAI.ini`, section `[KeeperAI]` |
+| The AI goes forward more or less often | `attack_drive_strength` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| A clearly weaker AI team passes more or less accurately | `team_gap_passes` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | A module or one part of it off | `enabled = 0` in its ini or section |
 
 ## Your own team
@@ -68,7 +70,7 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 - Player Switch changes only who you select with the right stick.
 - KeeperAI treats your goalkeeper like the opponent's. Only the build-up play (`distribution`) is for the AI opponent alone.
 - Dribbling uses the same formulas for both teams, also for the player you control. Slower players get slower, nobody gets faster than in the original. With LT held, a good dribbler may feint by himself when an opponent attacks. Your passes and shots on LT come first (`lt_feints = 0` turns it off).
-- DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), and clearances go wide (`clearance_direction`). Its referee rules (derbies, second yellow) count for both teams. `light_contact` and `duel_values` count for all players, also the one you control.
+- DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), clearances go wide (`clearance_direction`) with fewer bicycle kicks (`fewer_overhead_clearances`), and full-backs with a role from CalcioM follow it (`full_back_roles`). Its referee rules (derbies, second yellow) count for both teams. `light_contact` and `duel_values` count for all players, also the one you control.
 
 ## Buttons
 

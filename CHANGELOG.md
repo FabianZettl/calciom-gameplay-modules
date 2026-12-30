@@ -4,8 +4,20 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. The functions that are on since 1.0.2 are not confirmed in a match.*
+*Test status: one full match (Bayern vs Elversberg) without a module error. Two things are not confirmed in a match yet: turning away from an opponent in front (`avoid_opponents`) did not kick in once, and team profiles need the next CalcioM version.*
 
+- **1.2.0** HumanAI 2.33, DefensiveAI 2.23, KeeperAI 2.8. Everything new is on by default and has its own switch. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
+  - More dangerous going forward, depending on team strength, tactics, score, time left, home or away: `attack_drive`, `attack_drive_strength`. Simple free passes are safer. Under pressure the AI still loses the ball as before.
+  - One-twos, cutbacks from the byline, and low or high crosses depending on who is in the box: `one_two`, `cutback`, `cross_height`.
+  - The AI should no longer run straight into your players with the ball: `avoid_opponents`.
+  - The back line holds after losing the ball and midfield stays closer to it: `hold_line`, `midfield_link`.
+  - Full-back roles, a leader in the back line and header specialists: `full_back_roles`, `defence_chief`, `aerial_duels`.
+  - Fewer bicycle kick clearances: `fewer_overhead_clearances`.
+  - Attack and defence follow the tactics of the team: `tactics_attack`, `tactics_defence`.
+  - Team profiles by coach, written by a later CalcioM version. Without that file the FL27 tactics count: `team_profiles`.
+  - A second player type counts a little, if CalcioM gives a player one: `second_role`.
+  - New slider `team_gap_passes`: how much less accurately a clearly weaker AI team passes.
+  - Runs that fit together: `open_space`, `type_pairs`.
 - **1.0.2** On by default now: `duel_values`, `light_contact`, `pressing_moments`, `easy_catches`, `claim_crosses`. If you keep your ini, your values stay.
 - **1.0.1** HumanAI 2.31, DefensiveAI 2.21 and KeeperAI 2.8 in one module, since release 1.3.0:
   - One module and one ini instead of three. Your old values are taken over at the first start.
@@ -14,7 +26,7 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Movement & Control
 
-*Test status: ran in training without a crash. A full match with the merged module has not been tested yet. `acceleration`, `true_form`, `close_control`, `play_on` and Player Switch with two people on one team are not confirmed in a match.*
+*Test status: ran in one full match without a module error. `acceleration`, `true_form`, `close_control`, `play_on` and Player Switch with two people on one team are not confirmed in a match.*
 
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
@@ -24,9 +36,9 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Passing, Shooting & Set Pieces
 
-*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. Except for the earlier wall, what is on since 2.26 is not confirmed in the game, and a full match has not been tested yet.*
+*Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. Except for the earlier wall, what is on since 2.26 is not confirmed in the game. The module ran in one full match without an error.*
 
-- **2.26** Known issue: free kicks with the outside of the foot from the side still often fly like a normal shot. The fix in this version does not solve it yet.
+- **2.26** Known issue: the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
   - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.
 - **2.25** All changes since 2.18, when the module was called Passes and Shots:
   - Free kicks from four positions: hold LT and tap RB or LB, let go of LT, then shoot. New setting: `own_free_kick_position` (on).

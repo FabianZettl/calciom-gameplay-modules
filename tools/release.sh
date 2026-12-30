@@ -25,7 +25,17 @@ while IFS='|' read -r stem name zip; do
   [[ $first == "- **$v** "* ]] || fail "$name: newest CHANGELOG entry is not $v"
   grep -qF "lua.module = \"$stem.lua\"" INSTALL.txt || fail "$name: missing in INSTALL.txt"
   extra=(); [ "$stem" != CalcioM_FootballAI ] || extra=(modules/CalcioM_Derbies.txt modules/CalcioM_BaseValues)
+  # CalcioM reads this file when it installs a package
+  python3 -I - "$stem" > dist/calciom-paket.toml <<'P'
+import json, sys
+d = json.load(open(f"modules/{sys.argv[1]}.json"))
+print("[paket]")
+for key, value in (("id", d["id"]), ("name", d["name"]), ("version", d["version"]), ("lizenz", d["license"]), ("beschreibung", d["text"]), ("modul", f"modules/{sys.argv[1]}.json")):
+    print(f"{key} = {json.dumps(value)}")
+P
+  grep -qxF "version = \"$v\"" dist/calciom-paket.toml || fail "$name: .json does not say $v"
   zip -qr "dist/CalcioM_${zip}_$v.zip" INSTALL.txt LICENSE "modules/$stem.lua" "modules/$stem.ini" "modules/$stem.json" "${extra[@]}"
+  zip -qj "dist/CalcioM_${zip}_$v.zip" dist/calciom-paket.toml; rm dist/calciom-paket.toml
 done <<<"$modules"
 zip -qr dist/CalcioM_Gameplay_Modules.zip INSTALL.txt CHANGELOG.md LICENSE modules
 ls -l dist
