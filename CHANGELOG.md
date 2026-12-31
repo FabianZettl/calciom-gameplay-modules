@@ -4,10 +4,15 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations.*
+*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations. The attacking changes in 1.6.0 come from match logs and were tuned in simulations.*
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.6.0** HumanAI 2.39, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the three new functions are off until you add their lines, see INSTALL.txt. The fix works with your old ini.
+  - Fixed: in 1.5.0 the stronger AI on Top Player, Superstar and Legend was off for most of the match. Now it stays on until the final whistle. Dynamic difficulty had the same weakness.
+  - The AI no longer looks around for up to 2 seconds when somebody is free up front, and hardly at all after winning the ball: `play_forward_early`.
+  - When a team-mate starts a run and the passer can see him, the AI plays it, from midfield too. How often depends on style, passer and pressure: `passes_into_runs`.
+  - Number tens, midfielders and full-backs join the attack more often, depending on the team's style. At least two players stay back: `support_attacks`.
 - **1.5.0** HumanAI 2.38, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - The AI gets harder on the higher levels. Of the mistakes our modules add, 65 percent are left on Top Player, 30 on Superstar and 5 on Legend. Below Top Player nothing changes. This covers passing, shooting, late challenges, slow reactions and goalkeepers, also your own keeper: `stronger_on_top_levels`, `stronger_on_top_levels_strength`.
   - On these levels the AI also sees the free man and gets into the box more often, and every team plays its own style more clearly. No extra pace or ratings, and never more accurate than the original game.
@@ -56,6 +61,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
+- **2.27** Fixed: hard outside-of-the-foot passes hit out of the air could curl far too much. Known issue: we are looking into a crash report from free kick training.
 - **2.26** Known issue: the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
   - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.
 - **2.25** All changes since 2.18, when the module was called Passes and Shots:

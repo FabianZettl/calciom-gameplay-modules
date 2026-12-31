@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-passing-shooting",
  "name": "CalcioM Passing, Shooting & Set Pieces",
- "version": "2.26",
+ "version": "2.27",
  "text": "Driven passes, trivelas, chips, power shots and free kicks, corners and penalties with your own choice of technique.",
  "license": "free",
  "parts": [
   {
    "name": "PassingShooting",
-   "version": "2.26"
+   "version": "2.27"
   }
  ],
  "requires": {
@@ -32,8 +32,8 @@
   },
   {
    "path": "modules/calciom_pass_schuss.lua",
-   "size": 164360,
-   "sha256": "af7f189edd20e07639bd0e3197aef8e500260ffb15634a70d0e0bca7c57350fa",
+   "size": 164744,
+   "sha256": "5a001d2d04ed98d0f8ecbd3ae8312d47b17f54473f13b01f75233e2e7a8016af",
    "keep_user_values": false
   }
  ],

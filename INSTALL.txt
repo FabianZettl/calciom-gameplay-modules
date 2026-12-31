@@ -72,6 +72,9 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       finish_runs = 1
       stronger_on_top_levels = 1
       stronger_on_top_levels_strength = 1.0
+      play_forward_early = 1
+      passes_into_runs = 1
+      support_attacks = 1
       [DefensiveAI]
       fewer_overhead_clearances = 1
       hold_line = 1

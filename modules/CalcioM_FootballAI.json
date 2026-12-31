@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.5.0",
+ "version": "1.6.0",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.38"
+   "version": "2.39"
   },
   {
    "name": "DefensiveAI",
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 32594,
-   "sha256": "b3edc694cec9ceff2b24a736e6ff26e79ad1a07075ba2ef4582daa7e9fcb8ef9",
+   "size": 33124,
+   "sha256": "6c4c4545d61f65a83d71bff4f235398e0d5252e6141be44c455fc54819676e9e",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 582622,
-   "sha256": "944faa5035b76f82c3c86d415a42ed43e58702ac9e805edabedceb1ee14cef9a",
+   "size": 589137,
+   "sha256": "e9fe7c6c46de9241781a8f66be8ad8c7feb7807d0bdff9cde6338976aed1157d",
    "keep_user_values": false
   }
  ],
@@ -1057,6 +1057,33 @@
    "default": 1,
    "name": "Finish runs in behind",
    "text": "Once the ball forward has been played, the striker keeps running instead of stopping at the offside line.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "play_forward_early",
+   "type": "switch",
+   "default": 1,
+   "name": "Play forward early",
+   "text": "If someone is free ahead or the ball was just won, the AI plays at once instead of looking around first. Good passers see it more often.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "passes_into_runs",
+   "type": "switch",
+   "default": 1,
+   "name": "Passes into runs",
+   "text": "If a team-mate starts a run ahead and the player can see him, the AI plays into his path from midfield too, more often in teams that play that way. Accuracy stays, you can still cut it out.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "support_attacks",
+   "type": "switch",
+   "default": 1,
+   "name": "Support attacks",
+   "text": "With the ball in the final third the number ten, a central midfielder or a full-back joins in, depending on playing style. Two always stay back, deep blocks rarely come.",
    "restart": false
   },
   {
