@@ -85,6 +85,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       decisions_space = 1
       decisions_types = 1
       decisions_first_touch = 1
+      forwards_hold_up = 1
       decisions_box = 1
       decisions_level = 1
       track_runs = 1

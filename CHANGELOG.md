@@ -4,10 +4,14 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations. The attacking changes in 1.6.0 come from match logs and were tuned in simulations. 1.8.0 ran in one full match without a module error, what came after that was tuned in simulations.*
+*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations. The attacking changes in 1.6.0 come from match logs and were tuned in simulations. 1.8.0 ran in one full match without a module error, 1.9.0 ran in one too. What came after that was tuned in simulations.*
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.9.2** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new function is off until you add its line, see INSTALL.txt.
+  - AI strikers and number tens with a man on them hold the ball up, turn or take him on, instead of passing with the first touch. It depends on player type, strength, technique, the opponent and how many team-mates are already up front. If a team-mate is free towards goal or a one-two is on, they still play it first time. Ratings stay the same and they can still lose the ball: `forwards_hold_up`, needs `decisions_first_touch`. Tuned in simulations.
+  - Why: in 1.9.1 `decisions_first_touch` almost never worked with an opponent close by, so strikers kept passing with the first touch. Expect a few more situations per match, not a different game.
+  - The log now says why the AI still passed with the first touch.
 - **1.9.1** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. Includes everything from 1.7.x, 1.8.0 and 1.9.0, which had no public release. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - One decision on the ball instead of many separate rules. The AI weighs up ratings, player type, the direct opponent, space and pressure: `decisions` with `decisions_duels`, `decisions_pressure`, `decisions_space`, `decisions_types`.
   - Good dribblers take on their man more often, a winger of a small team too if the full-back is weak. The chance to get past him is unchanged.

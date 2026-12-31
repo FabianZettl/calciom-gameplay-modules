@@ -2,7 +2,7 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.9.1",
+ "version": "1.9.2",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 36316,
-   "sha256": "42fb75e9ad753c17dcb28a5f18f8569beabab9b70b281c69971ea7d262eeccc6",
+   "size": 36602,
+   "sha256": "96df33c4bad6644e75e77c4fd6d3307851edad1ee31b745b4b3e2bd030c3c0e4",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 624988,
-   "sha256": "3b6bf464805349e46e3dc21a8ed41c95217c17bc0fe931efdd2c2770a9880a59",
+   "size": 629642,
+   "sha256": "c3d342ae02e564b9d528875b14ba1c482a760b75bb08d719d825591205bfe02f",
    "keep_user_values": false
   }
  ],
@@ -1156,6 +1156,15 @@
    "default": 1,
    "name": "Control first, then decide",
    "text": "Without pressure he controls the ball before he decides. Good dribblers out wide take on a weaker man earlier.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "forwards_hold_up",
+   "type": "switch",
+   "default": 1,
+   "name": "Forwards hold the ball up",
+   "text": "Strikers and number tens with a man on them shield, turn or take him on instead of passing with the first touch.",
    "restart": false
   },
   {
