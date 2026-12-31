@@ -10,7 +10,7 @@ Known issue: the AI still plays very few high crosses.
 
 - **1.9.2** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new function is off until you add its line, see INSTALL.txt.
   - AI strikers and number tens with a man on them hold the ball up, turn or take him on, instead of passing with the first touch. It depends on player type, strength, technique, the opponent and how many team-mates are already up front. If a team-mate is free towards goal or a one-two is on, they still play it first time. Ratings stay the same and they can still lose the ball: `forwards_hold_up`, needs `decisions_first_touch`. Tuned in simulations.
-  - Why: in 1.9.1 `decisions_first_touch` almost never worked with an opponent close by, so strikers kept passing with the first touch. Expect a few more situations per match, not a different game.
+  - Why: in 1.9.1 `decisions_first_touch` almost never worked with an opponent close by, so strikers kept passing with the first touch. It's still rare in a match. I'm working on it.
   - The log now says why the AI still passed with the first touch.
 - **1.9.1** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. Includes everything from 1.7.x, 1.8.0 and 1.9.0, which had no public release. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
   - One decision on the ball instead of many separate rules. The AI weighs up ratings, player type, the direct opponent, space and pressure: `decisions` with `decisions_duels`, `decisions_pressure`, `decisions_space`, `decisions_types`.
