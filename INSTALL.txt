@@ -48,6 +48,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       ai_penalty_position = 1
       ai_corners = 1
       ai_corner_position = 1
+      ai_through_ball_weight = 1
 
    CalcioM_FootballAI.ini
       [HumanAI]
@@ -64,6 +65,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       final_third = 1
       dynamic_difficulty = 1
       dynamic_difficulty_max = 1.0
+      match_log = 1
       ai_error_pass_side = 1.6
       ai_error_pass_height = 1.6
       team_gap_passes = 0.20
@@ -75,6 +77,18 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       play_forward_early = 1
       passes_into_runs = 1
       support_attacks = 1
+      release_in_time = 1
+      corner_aim_by_skill = 1
+      decisions = 1
+      decisions_duels = 1
+      decisions_pressure = 1
+      decisions_space = 1
+      decisions_types = 1
+      decisions_first_touch = 1
+      decisions_box = 1
+      decisions_level = 1
+      track_runs = 1
+      support_early = 1
       [DefensiveAI]
       fewer_overhead_clearances = 1
       hold_line = 1
@@ -88,6 +102,10 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       light_contact = 1
       pressing_moments = 1
       wide_sprints = 1
+      wide_sprints_box = 1
+      wide_sprints_challenge = 1
+      loose_ball = 1
+      decisions = 1
       [KeeperAI]
       easy_catches = 1
       claim_crosses = 1
@@ -102,6 +120,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       lt_feints = 1
       [FluidMotion]
       play_on = 1
+      tackle_recovery = 1
       [PlayerSwitch]
       direct_stick = 1
 
@@ -120,7 +139,7 @@ Load every module only once. Do not combine them with other modules that change 
 
 REMOVE
 Close the game and Sider. Delete the module's line from sider.ini and its files from SiderAddons\modules
-(Football AI: also CalcioM_Derbies.txt, CalcioM_Difficulty.txt and the folder CalcioM_BaseValues).
+(Football AI: also CalcioM_Derbies.txt, CalcioM_Difficulty.txt, CalcioM_Matches.txt and the folder CalcioM_BaseValues).
 The exe is never changed, so nothing else has to be restored.
 
 CREDITS

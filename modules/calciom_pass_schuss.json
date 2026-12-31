@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-passing-shooting",
  "name": "CalcioM Passing, Shooting & Set Pieces",
- "version": "2.27",
+ "version": "2.28",
  "text": "Driven passes, trivelas, chips, power shots and free kicks, corners and penalties with your own choice of technique.",
  "license": "free",
  "parts": [
   {
    "name": "PassingShooting",
-   "version": "2.27"
+   "version": "2.28"
   }
  ],
  "requires": {
@@ -26,14 +26,14 @@
  "files": [
   {
    "path": "modules/calciom_pass_schuss.ini",
-   "size": 11704,
-   "sha256": "7e8ad59d5cee56633fafa5b543ad6a67ffe7bdf51a87db0c610c47d7c63f2e2f",
+   "size": 11897,
+   "sha256": "5cba88c1dcdcea89a5976371ee705c6e73bbcc5e1479918961196fce5628accd",
    "keep_user_values": true
   },
   {
    "path": "modules/calciom_pass_schuss.lua",
-   "size": 164744,
-   "sha256": "5a001d2d04ed98d0f8ecbd3ae8312d47b17f54473f13b01f75233e2e7a8016af",
+   "size": 168050,
+   "sha256": "ac534bb39a223e334e18e1bc8f3d011bbdd6934ae1156f86c1441982f2170f1d",
    "keep_user_values": false
   }
  ],
@@ -619,6 +619,15 @@
    "text": "The AI can play driven through balls.",
    "restart": false,
    "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "ai_through_ball_weight",
+   "type": "switch",
+   "default": 1,
+   "name": "AI through ball weight",
+   "text": "Low through balls of the AI are a little firmer if an opponent stands close to the lane, depending on passing. Shots stay the same.",
+   "restart": false
   },
   {
    "section": "",

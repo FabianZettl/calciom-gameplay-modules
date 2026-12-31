@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.6.0",
+ "version": "1.9.1",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.39"
+   "version": "2.41"
   },
   {
    "name": "DefensiveAI",
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 33124,
-   "sha256": "6c4c4545d61f65a83d71bff4f235398e0d5252e6141be44c455fc54819676e9e",
+   "size": 36316,
+   "sha256": "42fb75e9ad753c17dcb28a5f18f8569beabab9b70b281c69971ea7d262eeccc6",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 589137,
-   "sha256": "e9fe7c6c46de9241781a8f66be8ad8c7feb7807d0bdff9cde6338976aed1157d",
+   "size": 624988,
+   "sha256": "3b6bf464805349e46e3dc21a8ed41c95217c17bc0fe931efdd2c2770a9880a59",
    "keep_user_values": false
   }
  ],
@@ -1088,6 +1088,114 @@
   },
   {
    "section": "HumanAI",
+   "key": "release_in_time",
+   "type": "switch",
+   "default": 1,
+   "name": "Release in time",
+   "text": "If an opponent closes him down and a pass is on, the AI plays it instead of carrying the ball or looking around. Good dribblers keep it more often.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "corner_aim_by_skill",
+   "type": "switch",
+   "default": 1,
+   "name": "Corner aim by skill",
+   "text": "Placed and curled shots of the AI only go for the very corner if the shooter is good enough. Others aim where the game normally aims.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions",
+   "type": "switch",
+   "default": 1,
+   "name": "One decision on the ball",
+   "text": "The AI weighs up ratings, player type, the man in front of him, space and pressure in one decision. Main switch for the seven lines below.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_duels",
+   "type": "switch",
+   "default": 1,
+   "name": "Duels by direct opponent",
+   "text": "One on ones depend on the direct opponent: a winger of a small team takes on a weak full-back too. Only when he controls the ball. Chances and pace stay the same.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_pressure",
+   "type": "switch",
+   "default": 1,
+   "name": "Decide under pressure",
+   "text": "Closed down, he takes on his man, gets away or passes, whatever fits him and the situation. A free back pass is not better by itself. Replaces release_in_time.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_space",
+   "type": "switch",
+   "default": 1,
+   "name": "Carry instead of waiting",
+   "text": "Looks up first only without space, otherwise carries the ball forward.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_types",
+   "type": "switch",
+   "default": 1,
+   "name": "Player types shape runs",
+   "text": "The player type keeps its own share of who makes a run, general rules can no longer cover it.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_first_touch",
+   "type": "switch",
+   "default": 1,
+   "name": "Control first, then decide",
+   "text": "Without pressure he controls the ball before he decides. Good dribblers out wide take on a weaker man earlier.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_box",
+   "type": "switch",
+   "default": 1,
+   "name": "Fill the box",
+   "text": "Near post, far post and edge of the box are filled by different players, at least two stay behind. Wingers stand higher when their team has the ball.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "decisions_level",
+   "type": "switch",
+   "default": 1,
+   "name": "Level spots more",
+   "text": "On a higher difficulty the AI spots good options more often. Ratings, pace and accuracy stay the same.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "track_runs",
+   "type": "switch",
+   "default": 1,
+   "name": "Track runs",
+   "text": "The AI knows who is running forward right now: runs come one after the other, three at once at most, and a runner does not count as cover.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "support_early",
+   "type": "switch",
+   "default": 1,
+   "name": "Support from midfield",
+   "text": "The number ten, a central midfielder or a full-back joins in from midfield already if the man on the ball has time or the ball was just won, also when leading.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
    "key": "wide_play",
    "type": "switch",
    "default": 1,
@@ -1115,6 +1223,15 @@
    "min": 0,
    "max": 1,
    "step": 0.1
+  },
+  {
+   "section": "HumanAI",
+   "key": "match_log",
+   "type": "switch",
+   "default": 1,
+   "name": "Match summary file",
+   "text": "After minute 90 one line about the match goes into CalcioM_Matches.txt. No names, stays on your computer.",
+   "restart": false
   },
   {
    "section": "DefensiveAI",
@@ -1308,6 +1425,42 @@
    "default": 1,
    "name": "Defend sprints down the wing",
    "text": "The AI defender turns earlier, runs with his man on the inside and goes in when the ball is too far ahead. A second man covers. Depends on his defending, his pace stays.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "wide_sprints_box",
+   "type": "switch",
+   "default": 1,
+   "name": "Stay with him inside the box",
+   "text": "A defender who is already running with a winger stays with him inside the box and closes the way to goal. He only runs, no extra tackles.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "wide_sprints_challenge",
+   "type": "switch",
+   "default": 1,
+   "name": "Challenge wide sprints",
+   "text": "If a winger sprints past him with the ball close, a defender in front of him no longer waits but challenges when the game wants him to.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "loose_ball",
+   "type": "switch",
+   "default": 1,
+   "name": "Keep going for loose balls",
+   "text": "A loose ball only counts as lost once an opponent touches it, so attackers keep running to it instead of starting to press.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "decisions",
+   "type": "switch",
+   "default": 1,
+   "name": "One decision in duels",
+   "text": "A defender decides once whether to go in or hold his man off, by cover, position, role and danger, instead of several rules slowing him down. The nearest man only counts as having the ball once his team touched it.",
    "restart": false
   },
   {

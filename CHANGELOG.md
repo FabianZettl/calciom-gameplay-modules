@@ -4,10 +4,21 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 ## Football AI
 
-*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations. The attacking changes in 1.6.0 come from match logs and were tuned in simulations.*
+*Test status: 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 1.4.0 come from match logs and were tuned in simulations, the difficulty steps in 1.5.0 were set in simulations. The attacking changes in 1.6.0 come from match logs and were tuned in simulations. 1.8.0 ran in one full match without a module error, what came after that was tuned in simulations.*
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.9.1** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. Includes everything from 1.7.x, 1.8.0 and 1.9.0, which had no public release. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt.
+  - One decision on the ball instead of many separate rules. The AI weighs up ratings, player type, the direct opponent, space and pressure: `decisions` with `decisions_duels`, `decisions_pressure`, `decisions_space`, `decisions_types`.
+  - Good dribblers take on their man more often, a winger of a small team too if the full-back is weak. The chance to get past him is unchanged.
+  - Without pressure the AI controls the ball first and then decides, instead of passing with the first touch: `decisions_first_touch`.
+  - Up to three or four players fill different zones in the box: near post, far post and the edge of the box. At least two stay behind. Wingers stand higher when their team has the ball: `decisions_box`.
+  - On Top Player, Superstar and Legend the AI spots good options more often. Ratings, pace and accuracy stay the same: `decisions_level`.
+  - The AI knows who is already running forward, so runs come one after the other. Midfielders and full-backs join in earlier: `track_runs`, `support_early`.
+  - Closed down with a pass on, the AI plays it earlier: `release_in_time`, only counts with `decisions_pressure = 0`. Only good shooters aim for the very corner: `corner_aim_by_skill`.
+  - Defenders decide once whether to go in or hold the man off, and stay with a winger into the box: `decisions` in `[DefensiveAI]`, `wide_sprints_box`, `wide_sprints_challenge`.
+  - A loose ball only counts as lost once an opponent touches it, so attackers keep going for it: `loose_ball`.
+  - After minute 90 the module adds one line about the match to `modules/CalcioM_Matches.txt`: level, team strengths, score, shots and how often the AI passed, dribbled or lost the ball. No player or team names. The file stays on your computer and is never sent anywhere, you can delete it at any time. `match_log`, 0 writes nothing.
 - **1.6.0** HumanAI 2.39, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the three new functions are off until you add their lines, see INSTALL.txt. The fix works with your old ini.
   - Fixed: in 1.5.0 the stronger AI on Top Player, Superstar and Legend was off for most of the match. Now it stays on until the final whistle. Dynamic difficulty had the same weakness.
   - The AI no longer looks around for up to 2 seconds when somebody is free up front, and hardly at all after winning the ball: `play_forward_early`.
@@ -51,6 +62,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: ran in one full match without a module error.*
 
+- **1.0.3** Tuned in simulations. Some animation packs hold a player until the very end of a standing tackle. Whoever played the ball can now move again sooner, at least 0.2 seconds after touching it. Both teams, also the player you control. Slides and missed tackles are unchanged, and with the original animations nothing changes: `tackle_recovery`.
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
   - One module and one ini instead of three. Your old values are taken over at the first start.
@@ -61,6 +73,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
+- **2.28** Low through balls of the AI are a little firmer if an opponent stands close to the lane, depending on the passer, 20 percent at most: `ai_through_ball_weight`.
 - **2.27** Fixed: hard outside-of-the-foot passes hit out of the air could curl far too much. Known issue: we are looking into a crash report from free kick training.
 - **2.26** Known issue: the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.
   - On by default now: positions for penalties and corners, corner techniques, the RT+B and LB+B crosses, the earlier wall, knuckleball power shots, the free kick on LT+RB+X, and all of it for the AI. If you keep your ini, your values stay.

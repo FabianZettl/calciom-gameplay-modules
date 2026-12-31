@@ -2,7 +2,7 @@
  "format": 1,
  "id": "calciom-movement-control",
  "name": "CalcioM Movement & Control",
- "version": "1.0.2",
+ "version": "1.0.3",
  "text": "Real pace, close control, softer motions and a player switch that follows the stick.",
  "license": "free",
  "parts": [
@@ -12,7 +12,7 @@
   },
   {
    "name": "FluidMotion",
-   "version": "0.3"
+   "version": "0.4"
   },
   {
    "name": "PlayerSwitch",
@@ -59,14 +59,14 @@
  "files": [
   {
    "path": "modules/CalcioM_MovementControl.ini",
-   "size": 2122,
-   "sha256": "708c927a7c0b8b7f1d0fa84a28e17ac00f3b1f6b8d44a81f40b7c5b0c672a18f",
+   "size": 2434,
+   "sha256": "3727b6fb6ba019182c374ffc286bb35984cc947637209bb0e420836e8455ac27",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_MovementControl.lua",
-   "size": 44208,
-   "sha256": "161873880443ec38badc0e4b96ad6187b6f8139260b25500ce916b046373847b",
+   "size": 46132,
+   "sha256": "6797599fff1d26bf5ae561bb0ec86ba12bb0d45b69583f9191eb8f56a15d9e7b",
    "keep_user_values": false
   }
  ],
@@ -90,6 +90,10 @@
   {
    "address": "0x1406f9b3b",
    "length": 12
+  },
+  {
+   "address": "0x14078cbb8",
+   "length": 5
   },
   {
    "address": "0x1407b4671",
@@ -224,6 +228,15 @@
    "text": "A player runs on sooner when the free ball lies in front of him.",
    "restart": false,
    "confirmed": false
+  },
+  {
+   "section": "FluidMotion",
+   "key": "tackle_recovery",
+   "type": "switch",
+   "default": 1,
+   "name": "Move again after a tackle",
+   "text": "Whoever played the ball in a standing tackle can move again sooner. Both teams, also the player you control. Missed tackles and slides stay as they are.",
+   "restart": false
   },
   {
    "section": "PlayerSwitch",
