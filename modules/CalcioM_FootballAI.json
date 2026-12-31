@@ -2,7 +2,7 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.9.2",
+ "version": "1.10.0",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 36602,
-   "sha256": "96df33c4bad6644e75e77c4fd6d3307851edad1ee31b745b4b3e2bd030c3c0e4",
+   "size": 37104,
+   "sha256": "8bfae8b5f94ea516cfa1f6e08fa0fd7208cb6cd18161fdea62caad531648dfc2",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 629642,
-   "sha256": "c3d342ae02e564b9d528875b14ba1c482a760b75bb08d719d825591205bfe02f",
+   "size": 564146,
+   "sha256": "94591f0cfe9cb2ec2579b9283e01f1bec9a305efe8b16457f33f4b59e07306ad",
    "keep_user_values": false
   }
  ],
@@ -278,6 +278,10 @@
    "length": 8
   },
   {
+   "address": "0x1426304c0",
+   "length": 8
+  },
+  {
    "address": "0x1426320b0",
    "length": 8
   },
@@ -286,7 +290,15 @@
    "length": 8
   },
   {
+   "address": "0x142634978",
+   "length": 8
+  },
+  {
    "address": "0x142634b58",
+   "length": 8
+  },
+  {
+   "address": "0x142634b68",
    "length": 8
   },
   {
@@ -1169,6 +1181,15 @@
   },
   {
    "section": "HumanAI",
+   "key": "protect_ball",
+   "type": "switch",
+   "default": 1,
+   "name": "Protect the ball from a second man",
+   "text": "When a second opponent closes in during a one on one, the AI player passes or shields the ball. Players who read the game badly often miss it.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
    "key": "decisions_box",
    "type": "switch",
    "default": 1,
@@ -1452,6 +1473,15 @@
    "default": 1,
    "name": "Challenge wide sprints",
    "text": "If a winger sprints past him with the ball close, a defender in front of him no longer waits but challenges when the game wants him to.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "wide_sprints_pace",
+   "type": "switch",
+   "default": 1,
+   "name": "Sprint with the winger",
+   "text": "An AI defender running with a sprinting winger sprints too instead of jogging. His pace and stamina stay as they are.",
    "restart": false
   },
   {

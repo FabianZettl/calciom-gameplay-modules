@@ -8,6 +8,10 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.10.0** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
+  - When a second opponent closes in during a one on one, the AI player leaves the duel and passes or shields the ball. He also sees an opponent in his way a little earlier. Players who read the game badly often miss it and lose the ball. One on ones without a second man stay as they are: `protect_ball`, needs `decisions`.
+  - An AI defender running next to a sprinting winger sprints too instead of jogging. Good defenders react sooner. His top speed and stamina stay as they are: `wide_sprints_pace`, needs `wide_sprints`.
+  - The log now shows the gaps between defence, midfield and attack.
 - **1.9.2** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new function is off until you add its line, see INSTALL.txt.
   - AI strikers and number tens with a man on them hold the ball up, turn or take him on, instead of passing with the first touch. It depends on player type, strength, technique, the opponent and how many team-mates are already up front. If a team-mate is free towards goal or a one-two is on, they still play it first time. Ratings stay the same and they can still lose the ball: `forwards_hold_up`, needs `decisions_first_touch`. Tuned in simulations.
   - Why: in 1.9.1 `decisions_first_touch` almost never worked with an opponent close by, so strikers kept passing with the first touch. It's still rare in a match. I'm working on it.
@@ -66,6 +70,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: ran in one full match without a module error.*
 
+- **1.0.4** Tuned in simulations. Whoever just got up from a fall or a slide does not go down again from the next light touch, for 0.75 seconds. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
 - **1.0.3** Tuned in simulations. Some animation packs hold a player until the very end of a standing tackle. Whoever played the ball can now move again sooner, at least 0.2 seconds after touching it. Both teams, also the player you control. Slides and missed tackles are unchanged, and with the original animations nothing changes: `tackle_recovery`.
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
@@ -77,6 +82,9 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
+- **2.29** Power shots (LT+RT+X, also the low one) depend on the player now. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
+  - Speed by kicking power: up to 62 hardly harder than the normal shot, from 90 as hard as before. Also for the AI: `power_by_kicking_power`.
+  - Accuracy by finishing and kicking power, only for your power shots: weak shooters often shoot wide or over the bar, top shooters hit almost where you aim. Distance, pressure, the weak foot and fatigue make it harder. Normal shots, finesse shots and free kicks stay as they are: `power_accuracy_by_finishing`.
 - **2.28** Low through balls of the AI are a little firmer if an opponent stands close to the lane, depending on the passer, 20 percent at most: `ai_through_ball_weight`.
 - **2.27** Fixed: hard outside-of-the-foot passes hit out of the air could curl far too much. Known issue: we are looking into a crash report from free kick training.
 - **2.26** Known issue: the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot.

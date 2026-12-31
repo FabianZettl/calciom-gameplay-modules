@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-passing-shooting",
  "name": "CalcioM Passing, Shooting & Set Pieces",
- "version": "2.28",
+ "version": "2.29",
  "text": "Driven passes, trivelas, chips, power shots and free kicks, corners and penalties with your own choice of technique.",
  "license": "free",
  "parts": [
   {
    "name": "PassingShooting",
-   "version": "2.28"
+   "version": "2.29"
   }
  ],
  "requires": {
@@ -26,14 +26,14 @@
  "files": [
   {
    "path": "modules/calciom_pass_schuss.ini",
-   "size": 11897,
-   "sha256": "5cba88c1dcdcea89a5976371ee705c6e73bbcc5e1479918961196fce5628accd",
+   "size": 12347,
+   "sha256": "5867ad05c9fcdd17bb2db4e750a4d0703455cac5f2e8f16b24bdead3901baecf",
    "keep_user_values": true
   },
   {
    "path": "modules/calciom_pass_schuss.lua",
-   "size": 168050,
-   "sha256": "ac534bb39a223e334e18e1bc8f3d011bbdd6934ae1156f86c1441982f2170f1d",
+   "size": 170367,
+   "sha256": "f03f575d7f150d18d4fa4a2f8d20ebf9d1cae1916bc63f3628aeef97b780fc96",
    "keep_user_values": false
   }
  ],
@@ -477,6 +477,24 @@
    "max": 1.6,
    "step": 0.05,
    "confirmed": false
+  },
+  {
+   "section": "",
+   "key": "power_by_kicking_power",
+   "type": "switch",
+   "default": 1,
+   "name": "Power shot speed by kicking power",
+   "text": "Players with weak kicking power get much less extra speed.",
+   "restart": false
+  },
+  {
+   "section": "",
+   "key": "power_accuracy_by_finishing",
+   "type": "switch",
+   "default": 1,
+   "name": "Power shot accuracy by finishing",
+   "text": "Weak shooters often miss the target with your power shot. Normal shots stay as they are.",
+   "restart": false
   },
   {
    "section": "",

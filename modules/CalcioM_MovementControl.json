@@ -2,7 +2,7 @@
  "format": 1,
  "id": "calciom-movement-control",
  "name": "CalcioM Movement & Control",
- "version": "1.0.3",
+ "version": "1.0.4",
  "text": "Real pace, close control, softer motions and a player switch that follows the stick.",
  "license": "free",
  "parts": [
@@ -59,14 +59,14 @@
  "files": [
   {
    "path": "modules/CalcioM_MovementControl.ini",
-   "size": 2434,
-   "sha256": "3727b6fb6ba019182c374ffc286bb35984cc947637209bb0e420836e8455ac27",
+   "size": 2767,
+   "sha256": "c3be40c11239c734fb838d3ff5cc3d601029ca9290c9e4d05f035e60deae14fb",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_MovementControl.lua",
-   "size": 46132,
-   "sha256": "6797599fff1d26bf5ae561bb0ec86ba12bb0d45b69583f9191eb8f56a15d9e7b",
+   "size": 49690,
+   "sha256": "8e88f5af7abd708657ffc43593e57d8feacdcf9ec71932df4cf9e5fc437af4f0",
    "keep_user_values": false
   }
  ],
@@ -102,6 +102,10 @@
   {
    "address": "0x14092b4ef",
    "length": 9
+  },
+  {
+   "address": "0x140933b33",
+   "length": 5
   },
   {
    "address": "0x1425df230",
@@ -228,6 +232,15 @@
    "text": "A player runs on sooner when the free ball lies in front of him.",
    "restart": false,
    "confirmed": false
+  },
+  {
+   "section": "FluidMotion",
+   "key": "steady_after_fall",
+   "type": "switch",
+   "default": 1,
+   "name": "Stay up after getting up",
+   "text": "Whoever just got up from a fall or slide does not go down again right away. Both teams, he can still lose the ball.",
+   "restart": false
   },
   {
    "section": "FluidMotion",

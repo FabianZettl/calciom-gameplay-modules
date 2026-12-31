@@ -8,15 +8,15 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.9.2 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
-| Movement & Control | 1.0.3 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
-| Passing, Shooting & Set Pieces | 2.28 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
+| Football AI | 1.10.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
+| Movement & Control | 1.0.4 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
+| Passing, Shooting & Set Pieces | 2.29 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
 **Coming from 1.x?** Seven modules are now three, so you have to change `sider.ini`. [INSTALL.txt](INSTALL.txt) has the steps, your old settings are taken over.
 
 **Keeping your old `.ini` files?** Your values stay, so newer functions stay off. [INSTALL.txt](INSTALL.txt) lists the lines to turn them on.
 
-**Test status:** Football AI 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 2.3.0 come from match logs and were tuned in simulations, the difficulty steps in 2.4.0 were set in simulations. The attacking changes in 2.5.0 also come from match logs and were tuned in simulations. In 2.6.0 the decisions of Football AI 1.8.0 ran in one full match without a module error. The rest of 2.6.0 also ran in one full match without a module error. `forwards_hold_up` in 2.6.1 comes from the log of that match and was tuned in simulations. Each function has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
+**Test status:** Football AI 1.2.0 and 1.3.1 (plays like 1.3.0, logs more) each ran in a full match without a module error. The changes in 2.3.0 come from match logs and were tuned in simulations, the difficulty steps in 2.4.0 were set in simulations. The attacking changes in 2.5.0 also come from match logs and were tuned in simulations. In 2.6.0 the decisions of Football AI 1.8.0 ran in one full match without a module error. The rest of 2.6.0 also ran in one full match without a module error. `forwards_hold_up` in 2.6.1 comes from the log of that match and was tuned in simulations. The changes in 2.7.0 come from player feedback and match logs and were tuned in simulations. Each function has its own switch, 0 turns it off. The [changelog](CHANGELOG.md) has the test status of every module.
 
 **Known issue:** the curve on free kicks with the outside of the foot from the side doesn't work yet. They often fly like a normal shot. The AI still plays very few high crosses. We are looking into a crash report from free kick training.
 
@@ -44,6 +44,10 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | The AI makes the same mistakes on every difficulty, or gets less strong on the higher ones | `stronger_on_top_levels = 0`, or a lower `stronger_on_top_levels_strength`, in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI decides on the ball and runs as before 2.6.0 | `decisions = 0`, `track_runs = 0`, `support_early = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI strikers and number tens play on as before 2.6.1 | `forwards_hold_up = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| The AI stays in one on ones as before 2.7.0, even if a second opponent comes | `protect_ball = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| AI defenders run next to a winger as before 2.7.0 | `wide_sprints_pace = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
+| Power shots as before 2.7.0: same speed for everyone, and as accurate as your normal shot | `power_by_kicking_power = 0`, `power_accuracy_by_finishing = 0` in `calciom_pass_schuss.ini` |
+| Players can go down again right after getting up | `steady_after_fall = 0` in `CalcioM_MovementControl.ini`, section `[FluidMotion]` |
 | AI defenders decide as before 2.6.0 | `decisions = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
 | Tackles with the ball played end as before | `tackle_recovery = 0` in `CalcioM_MovementControl.ini`, section `[FluidMotion]` |
 | The AI attacks as before 2.5.0 | `play_forward_early = 0`, `passes_into_runs = 0`, `support_attacks = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
@@ -79,7 +83,7 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 
 ## Your own team
 
-- Your aim is never changed, and normal passes and shots keep your power. Passing, Shooting & Set Pieces changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
+- Your aim is never changed, with one exception: power shots (LT+RT+X, also the low one) scatter by finishing and kicking power. Weak shooters often miss, top shooters hit almost where you aim. `power_accuracy_by_finishing = 0` turns that off. Normal passes and shots keep your power. Passing, Shooting & Set Pieces changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
 - Player Switch changes only who you select with the right stick.
 - KeeperAI treats your goalkeeper like the opponent's. Only the build-up play (`distribution`) is for the AI opponent alone.
