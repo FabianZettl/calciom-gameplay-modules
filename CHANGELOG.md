@@ -70,7 +70,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: ran in one full match without a module error.*
 
-- **1.0.4** Tuned in simulations. Whoever just got up from a fall or a slide does not go down again from the next light touch, for 0.75 seconds. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
+- **1.0.4** Tuned in simulations. After a fall or a slide a player cannot stumble or fall again for 0.75 seconds. After a stumble he cannot stumble again right away, but a hard hit still brings him down. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
 - **1.0.3** Tuned in simulations. Some animation packs hold a player until the very end of a standing tackle. Whoever played the ball can now move again sooner, at least 0.2 seconds after touching it. Both teams, also the player you control. Slides and missed tackles are unchanged, and with the original animations nothing changes: `tackle_recovery`.
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
