@@ -2,17 +2,17 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.10.0",
+ "version": "1.11.0",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.41"
+   "version": "2.42"
   },
   {
    "name": "DefensiveAI",
-   "version": "2.26"
+   "version": "2.27"
   },
   {
    "name": "KeeperAI",
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 37104,
-   "sha256": "8bfae8b5f94ea516cfa1f6e08fa0fd7208cb6cd18161fdea62caad531648dfc2",
+   "size": 38204,
+   "sha256": "4168a0d5ed8f825764f09ada0ad54cb345af6d4377320cc6cf9b0b1efd311b1d",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 564146,
-   "sha256": "94591f0cfe9cb2ec2579b9283e01f1bec9a305efe8b16457f33f4b59e07306ad",
+   "size": 578189,
+   "sha256": "9c96f672970523c71f017159a76b67797c486471b2bd55610810daec2c44ad99",
    "keep_user_values": false
   }
  ],
@@ -1064,6 +1064,15 @@
   },
   {
    "section": "HumanAI",
+   "key": "match_intelligence",
+   "type": "switch",
+   "default": 1,
+   "name": "Learns during the match",
+   "text": "From Top Player up the AI notices the side you keep attacking and the man you keep passing to. Each level answers differently, from one tighter defender to the whole team. No extra pace, ratings or accuracy.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
    "key": "finish_runs",
    "type": "switch",
    "default": 1,
@@ -1692,6 +1701,24 @@
    "default": 1,
    "name": "Midfield link",
    "text": "Midfielders keep their distance to the back line.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "close_gaps",
+   "type": "switch",
+   "default": 1,
+   "name": "Close the gaps",
+   "text": "Strikers and number tens of AI teams drop back a little without the ball when the gap to their midfield gets too big.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "calm_restarts",
+   "type": "switch",
+   "default": 1,
+   "name": "Calm restarts",
+   "text": "After a kick-off or throw-in the AI no longer acts as if it had just lost the ball.",
    "restart": false
   },
   {

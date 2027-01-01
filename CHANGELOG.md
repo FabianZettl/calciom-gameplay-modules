@@ -8,6 +8,19 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.11.0** HumanAI 2.42, DefensiveAI 2.27, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
+  - From Top Player up the AI learns from you during the match: `match_intelligence`.
+    - It counts which side you attack, who you keep passing to and how often you play it in behind. All three levels learn the same way, from about the third time on, and forget about half after two and a half minutes. They answer differently.
+    - Top Player: one defender stands a little tighter, and not on every attack. The pass you repeat usually stays on.
+    - Superstar: the block moves over to your side, one man takes the lane of the pass you repeat and a second one covers behind him.
+    - Legend: the same, but he lurks. The lane looks open until your passer has the ball. After winning the ball the AI prefers to break into the side you keep attacking from.
+    - After winning the ball more players run into open space behind opponents who had gone forward: one on Top Player, two on Superstar, up to four on Legend. Two always stay back.
+    - Superstar and Legend go into fewer one on ones when a second man covers, Top Player only when two do. On Legend the AI also controls the ball more often before passing and does not always pick the same one of two equal options.
+    - On Superstar the number ten and the wingers come back further, on Legend the whole team except its fastest striker.
+    - If you change your play, the other side has more room on Superstar and Legend.
+    - It only counts what already happened in the match and never reads your buttons. Ratings, pace and accuracy stay the same. Press it well and it can still lose the ball. Below Top Player nothing changes.
+  - Without the ball, strikers and number tens of AI teams drop back when the gap to their midfield gets too big, 6 m at most. Midfielders close up by up to 7 m instead of 5. Counter-attacking teams keep their strikers higher. All levels: `close_gaps`.
+  - Fixed: after a goal and its kick-off, or after a throw-in, the AI team could act as if it had just lost the ball in open play and run off to press: `calm_restarts`.
 - **1.10.0** HumanAI 2.41, DefensiveAI 2.26, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
   - When a second opponent closes in during a one on one, the AI player leaves the duel and passes or shields the ball. He also sees an opponent in his way a little earlier. Players who read the game badly often miss it and lose the ball. One on ones without a second man stay as they are: `protect_ball`, needs `decisions`.
   - An AI defender running next to a sprinting winger sprints too instead of jogging. Good defenders react sooner. His top speed and stamina stay as they are: `wide_sprints_pace`, needs `wide_sprints`.
