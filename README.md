@@ -8,7 +8,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.11.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
+| Football AI | 1.11.1 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
 | Movement & Control | 1.0.4 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
 | Passing, Shooting & Set Pieces | 2.30 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
@@ -42,6 +42,7 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | AI passes miss more or less often | `ai_error_pass_side` and `ai_error_pass_height` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI shots miss more or less often | `level` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI makes the same mistakes on every difficulty, or gets less strong on the higher ones | `stronger_on_top_levels = 0`, or a lower `stronger_on_top_levels_strength`, in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| The AI carries the ball and starts one on ones as before 2.8.1 | `go_around_early = 0`, `angled_duels = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI does not learn from you, as before 2.8.0 | `match_intelligence = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI strikers and number tens stay as high without the ball as before 2.8.0 | `close_gaps = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
 | Power shots when sprint sits on RT / R2 in your button layout. Otherwise LT+RT with the shoot button gives a trivela shot | `key_power = LT+RB+X` and `key_power_low = LT+RB+X X` in `calciom_pass_schuss.ini`. The names mean the game's function: RB is sprint, X is shoot |

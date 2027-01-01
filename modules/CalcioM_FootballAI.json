@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.11.0",
+ "version": "1.11.1",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.42"
+   "version": "2.43"
   },
   {
    "name": "DefensiveAI",
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 38204,
-   "sha256": "4168a0d5ed8f825764f09ada0ad54cb345af6d4377320cc6cf9b0b1efd311b1d",
+   "size": 38738,
+   "sha256": "613e37a4e3d5bae083e329392d970452ab69b6bf303dae205dd538b46050450e",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 578189,
-   "sha256": "9c96f672970523c71f017159a76b67797c486471b2bd55610810daec2c44ad99",
+   "size": 583237,
+   "sha256": "eedd09e5395505ca3c401fe5bae530116b9b5836d1046b91ad042773be098165",
    "keep_user_values": false
   }
  ],
@@ -985,6 +985,24 @@
    "default": 1,
    "name": "Do not run into opponents",
    "text": "The AI sees a man in its way and turns away, slows down or shields the ball. Weaker players miss him more often.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "go_around_early",
+   "type": "switch",
+   "default": 1,
+   "name": "Go around a single man",
+   "text": "With the ball the AI more often moves into free space early instead of running straight into one opponent. A good defender still gets to the ball.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
+   "key": "angled_duels",
+   "type": "switch",
+   "default": 1,
+   "name": "One on ones at an angle",
+   "text": "The dribbler goes at the weak side of the opponent, not right at him. About as many one on ones as before.",
    "restart": false
   },
   {

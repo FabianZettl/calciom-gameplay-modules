@@ -78,6 +78,8 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       stronger_on_top_levels = 1
       stronger_on_top_levels_strength = 1.0
       match_intelligence = 1
+      go_around_early = 1
+      angled_duels = 1
       play_forward_early = 1
       passes_into_runs = 1
       support_attacks = 1
