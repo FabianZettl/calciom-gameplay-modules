@@ -70,7 +70,7 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: ran in one full match without a module error.*
 
-- **1.0.4** Tuned in simulations. After a fall or a slide a player cannot stumble or fall again for 0.75 seconds. After a stumble he cannot stumble again right away, but a hard hit still brings him down. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
+- **1.0.4** Tuned in simulations. After a fall or a slide a player cannot stumble or fall again for 0.75 seconds, not even from a hard hit. After a stumble he cannot stumble again right away, but a hard hit still brings him down. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
 - **1.0.3** Tuned in simulations. Some animation packs hold a player until the very end of a standing tackle. Whoever played the ball can now move again sooner, at least 0.2 seconds after touching it. Both teams, also the player you control. Slides and missed tackles are unchanged, and with the original animations nothing changes: `tackle_recovery`.
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
 - **1.0.1** Dribbling 0.2, Fluid Motion 0.3 and Player Switch 0.2 in one module, since release 1.3.0:
@@ -82,6 +82,12 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
+- **2.30** Free kicks. Tuned in simulations.
+  - Fixed: a free kick with very little power (below about 72 km/h) got turned into a high lob so that it still reached the goal. Now it stays the game's own kick, without any change from us. That also works with your old ini.
+  - Fixed: the knuckleball free kick hopped up when it touched the ground, by up to 70 cm.
+  - A last check throws our flight away if it is much faster or steeper than the game's shot. Then the normal shot flies.
+  - Topspin (RB+X) depends on the taker: place kicking, curl and kicking power. From 89 as strong as before, around 80 about a fifth of it, 67 and below like a normal free kick. It goes wrong more often too: at 80 about every fourth one misses the goal, at 65 about every second. It flies too high or drops too early, the direction stays yours. Same for the AI: `topspin_by_ratings`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
+  - Known issue: some of you saw the ball jump straight into the net while the camera jumped too. We found the lob while looking for it, but could not rebuild the jump itself. If you still see it, please send your sider.log.
 - **2.29** Power shots (LT+RT+X, also the low one) depend on the player now. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
   - Speed by kicking power: up to 62 hardly harder than the normal shot, from 90 as hard as before. Also for the AI: `power_by_kicking_power`.
   - Accuracy by finishing and kicking power, only for your power shots: weak shooters often shoot wide or over the bar, top shooters hit almost where you aim. Distance, pressure, the weak foot and fatigue make it harder. Normal shots, finesse shots and free kicks stay as they are: `power_accuracy_by_finishing`.

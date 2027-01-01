@@ -59,8 +59,8 @@
  "files": [
   {
    "path": "modules/CalcioM_MovementControl.ini",
-   "size": 2767,
-   "sha256": "c3be40c11239c734fb838d3ff5cc3d601029ca9290c9e4d05f035e60deae14fb",
+   "size": 2748,
+   "sha256": "85d5271b949a5ec9ec1eef7ae058b5c14ace510550160972ecbbf22f444533d2",
    "keep_user_values": true
   },
   {

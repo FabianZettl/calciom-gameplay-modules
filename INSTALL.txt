@@ -51,6 +51,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       ai_through_ball_weight = 1
       power_by_kicking_power = 1
       power_accuracy_by_finishing = 1
+      topspin_by_ratings = 1
 
    CalcioM_FootballAI.ini
       [HumanAI]

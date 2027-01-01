@@ -10,7 +10,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 |---|---|---|
 | Football AI | 1.10.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
 | Movement & Control | 1.0.4 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
-| Passing, Shooting & Set Pieces | 2.29 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
+| Passing, Shooting & Set Pieces | 2.30 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
 **Coming from 1.x?** Seven modules are now three, so you have to change `sider.ini`. [INSTALL.txt](INSTALL.txt) has the steps, your old settings are taken over.
 
@@ -46,6 +46,7 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | AI strikers and number tens play on as before 2.6.1 | `forwards_hold_up = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI stays in one on ones as before 2.7.0, even if a second opponent comes | `protect_ball = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI defenders run next to a winger as before 2.7.0 | `wide_sprints_pace = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
+| Topspin free kicks as strong for everyone as before 2.7.1 | `topspin_by_ratings = 0` in `calciom_pass_schuss.ini` |
 | Power shots as before 2.7.0: same speed for everyone, and as accurate as your normal shot | `power_by_kicking_power = 0`, `power_accuracy_by_finishing = 0` in `calciom_pass_schuss.ini` |
 | Players can go down again right after getting up | `steady_after_fall = 0` in `CalcioM_MovementControl.ini`, section `[FluidMotion]` |
 | AI defenders decide as before 2.6.0 | `decisions = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
