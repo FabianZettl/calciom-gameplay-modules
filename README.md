@@ -8,7 +8,7 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.11.1 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
+| Football AI | 1.11.2 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
 | Movement & Control | 1.0.4 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
 | Passing, Shooting & Set Pieces | 2.30 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 

@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.11.1",
+ "version": "1.11.2",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.43"
+   "version": "2.43.1"
   },
   {
    "name": "DefensiveAI",
@@ -95,8 +95,8 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 583237,
-   "sha256": "eedd09e5395505ca3c401fe5bae530116b9b5836d1046b91ad042773be098165",
+   "size": 583103,
+   "sha256": "7b8f91913623f0afe54012d58f7975a342b794e0357e011885f4568bd0fa8039",
    "keep_user_values": false
   }
  ],

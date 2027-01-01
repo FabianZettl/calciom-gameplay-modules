@@ -8,6 +8,8 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.11.2** HumanAI 2.43.1, DefensiveAI 2.27, KeeperAI 2.11. No new settings, your ini stays as it is.
+  - Fixed: early avoiding could crash the game if a player's data wasn't loaded (`go_around_early`, new in 1.11.1).
 - **1.11.1** HumanAI 2.43, DefensiveAI 2.27, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
   - The AI runs straight into a single opponent less often when it carries the ball. It moves into the free space next to him earlier, and if he comes along it shields or passes. Weak and tired players still miss him more often. Close it down well and you still get to the ball: `go_around_early`.
   - In a one on one the dribbler goes at the weak side of the opponent just before he reaches him, not right at him: `angled_duels`.
