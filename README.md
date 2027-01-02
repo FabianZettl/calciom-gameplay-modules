@@ -8,9 +8,9 @@ They work on their own. You do not need the [CalcioM manager](https://github.com
 
 | Module | Version | What it does |
 |---|---|---|
-| Football AI | 1.11.2 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
-| Movement & Control | 1.0.4 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
-| Passing, Shooting & Set Pieces | 2.30 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
+| Football AI | 1.12.0 | HumanAI, DefensiveAI and KeeperAI in one: how the AI passes, shoots, runs, presses, covers and fouls, with human mistakes. Goalkeepers play by their real ratings. The AI gets stronger on Top Player, Superstar and Legend, and dynamic difficulty adjusts slowly to how you play |
+| Movement & Control | 1.0.5 | Dribbling, Fluid Motion and Player Switch in one: softer running motions without the ball, real pace gaps, close control by ratings, LT feints, and the right stick picks the player you point at |
+| Passing, Shooting & Set Pieces | 2.31 | Trivelas, driven passes, chips, extra crosses, power shots, and set pieces from several positions, on their own buttons. Before: Passes and Shots |
 
 **Coming from 1.x?** Seven modules are now three, so you have to change `sider.ini`. [INSTALL.txt](INSTALL.txt) has the steps, your old settings are taken over.
 
@@ -42,6 +42,10 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 | AI passes miss more or less often | `ai_error_pass_side` and `ai_error_pass_height` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI shots miss more or less often | `level` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI makes the same mistakes on every difficulty, or gets less strong on the higher ones | `stronger_on_top_levels = 0`, or a lower `stronger_on_top_levels_strength`, in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
+| The ball as fast as in the original | `ball_speed = 1.0` in `calciom_pass_schuss.ini`, values from 0.85 to 1.0. Passes then arrive sooner and get cut out less often |
+| Good dribblers push the ball as far ahead on a double tap of sprint as before 2.10.0 | `short_burst_touch = 0` in `CalcioM_MovementControl.ini`, section `[Dribbling]` |
+| Corners are defended as before 2.10.0 | `corner_marking = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
+| No extra one on ones up front, as before 2.10.0 | `duels_up_front = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI carries the ball and starts one on ones as before 2.8.1 | `go_around_early = 0`, `angled_duels = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | The AI does not learn from you, as before 2.8.0 | `match_intelligence = 0` in `CalcioM_FootballAI.ini`, section `[HumanAI]` |
 | AI strikers and number tens stay as high without the ball as before 2.8.0 | `close_gaps = 0` in `CalcioM_FootballAI.ini`, section `[DefensiveAI]` |
@@ -88,11 +92,11 @@ Every module has an `.ini` with a short explanation for each value. Open the mod
 
 ## Your own team
 
-- Your aim is never changed, with one exception: power shots (LT+RT+X, also the low one) scatter by finishing and kicking power. Weak shooters often miss, top shooters hit almost where you aim. `power_accuracy_by_finishing = 0` turns that off. Normal passes and shots keep your power. Passing, Shooting & Set Pieces changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
+- Your aim is never changed, with one exception: power shots (LT+RT+X, also the low one) scatter by finishing and kicking power. Weak shooters often miss, top shooters hit almost where you aim. `power_accuracy_by_finishing = 0` turns that off. Normal passes and shots keep your power and distance, they are only 5 percent slower on the same path, for both teams (`ball_speed = 1.0` is the original). Apart from that, Passing, Shooting & Set Pieces changes pace, height or curve only on the buttons below, and gives the finesse shot more curve. Special passes by weaker passers vary a little in power and curve, never in direction (`skill_own_team = 0` turns that off).
 - HumanAI also rates the runs of your team-mates off the ball, never the player you control.
 - Player Switch changes only who you select with the right stick.
 - KeeperAI treats your goalkeeper like the opponent's. Only the build-up play (`distribution`) is for the AI opponent alone.
-- Dribbling uses the same formulas for both teams, also for the player you control. Slower players get slower, nobody gets faster than in the original. With LT held, a good dribbler may feint by himself when an opponent attacks. Your passes and shots on LT come first (`lt_feints = 0` turns it off).
+- Dribbling uses the same formulas for both teams, also for the player you control. On a double tap of sprint good dribblers keep the ball closer, nobody pushes it further than in the original. Slower players get slower, nobody gets faster than in the original. With LT held, a good dribbler may feint by himself when an opponent attacks. Your passes and shots on LT come first (`lt_feints = 0` turns it off).
 - DefensiveAI changes only team-mates you do not control: strikers, number tens and wingers press when your team tactics ask for it (`forward_pressing`), players follow up on rebounds (`second_balls_teammates`), the best placed one comes to meet a pass nobody goes for (`read_passes`), clearances go wide (`clearance_direction`) with fewer bicycle kicks (`fewer_overhead_clearances`), and full-backs with a role from CalcioM follow it (`full_back_roles`). Its referee rules (derbies, second yellow) count for both teams. `light_contact` and `duel_values` count for all players, also the one you control.
 
 ## Buttons

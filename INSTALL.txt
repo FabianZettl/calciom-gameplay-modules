@@ -52,6 +52,8 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       power_by_kicking_power = 1
       power_accuracy_by_finishing = 1
       topspin_by_ratings = 1
+      slower_ball = 1
+      ball_speed = 0.95
 
    CalcioM_FootballAI.ini
       [HumanAI]
@@ -80,6 +82,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       match_intelligence = 1
       go_around_early = 1
       angled_duels = 1
+      duels_up_front = 1
       play_forward_early = 1
       passes_into_runs = 1
       support_attacks = 1
@@ -103,6 +106,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       midfield_link = 1
       close_gaps = 1
       calm_restarts = 1
+      corner_marking = 1
       full_back_roles = 1
       defence_chief = 1
       aerial_duels = 1
@@ -129,6 +133,7 @@ To turn the newer functions on, set these lines as shown and add the ones that a
       true_form = 1
       close_control = 1
       lt_feints = 1
+      short_burst_touch = 1
       [FluidMotion]
       play_on = 1
       tackle_recovery = 1

@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-movement-control",
  "name": "CalcioM Movement & Control",
- "version": "1.0.4",
+ "version": "1.0.5",
  "text": "Real pace, close control, softer motions and a player switch that follows the stick.",
  "license": "free",
  "parts": [
   {
    "name": "Dribbling",
-   "version": "0.2"
+   "version": "0.3"
   },
   {
    "name": "FluidMotion",
@@ -59,14 +59,14 @@
  "files": [
   {
    "path": "modules/CalcioM_MovementControl.ini",
-   "size": 2748,
-   "sha256": "85d5271b949a5ec9ec1eef7ae058b5c14ace510550160972ecbbf22f444533d2",
+   "size": 2902,
+   "sha256": "c778420becd55fb176c6544b0e622d6eec17dbe192b0d08493eec5e4d4fc5f87",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_MovementControl.lua",
-   "size": 49690,
-   "sha256": "8e88f5af7abd708657ffc43593e57d8feacdcf9ec71932df4cf9e5fc437af4f0",
+   "size": 53325,
+   "sha256": "5cb0eeeca809b3b314ca3fab00eb9cd0b8f30482af2c38547e98b464d4931134",
    "keep_user_values": false
   }
  ],
@@ -98,6 +98,14 @@
   {
    "address": "0x1407b4671",
    "length": 12
+  },
+  {
+   "address": "0x1407bd2ab",
+   "length": 6
+  },
+  {
+   "address": "0x14086275d",
+   "length": 5
   },
   {
    "address": "0x14092b4ef",
@@ -178,6 +186,15 @@
    "text": "Hold LT and a good dribbler feints by himself when attacked.",
    "restart": false,
    "confirmed": true
+  },
+  {
+   "section": "Dribbling",
+   "key": "short_burst_touch",
+   "type": "switch",
+   "default": 1,
+   "name": "Shorter double tap push",
+   "text": "Good dribblers keep the ball closer when you double tap sprint. Both teams, nobody pushes it further than in the original.",
+   "restart": false
   },
   {
    "section": "FluidMotion",

@@ -8,6 +8,12 @@ Every module has its own version. "Tested offline" means: checked against the ga
 
 Known issue: the AI still plays very few high crosses.
 
+- **1.12.0** HumanAI 2.44, DefensiveAI 2.28, KeeperAI 2.11. If you keep your ini, your values stay and the two new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
+  - When a team defends a corner, the best header of the ball marks the most dangerous one, the second best takes the next, and so on. He stays with him even if he runs past another defender. Weaker defenders lose their man more often. If he leaves the box, the defender lets him go and takes another man. Zonal players, the posts and the goalkeeper stay as the game sets them. Both teams, never the player you control: `corner_marking`.
+  - Wingers, number tens and strikers of the AI take on a single opponent more often in your half if nobody covers him. They now decide before the ball is passed on, so there are fewer quick passes. An opponent who comes running at them does not trigger extra one on ones, so pressing still works. It depends on player type and the direct opponent, and getting past him is as hard as before: `duels_up_front`, needs `decisions_duels`.
+  - AI players look up while a longer pass is on its way to them, so they see a close opponent sooner. Good players do it often, weak ones rarely. Part of `go_around_early`.
+  - Strikers of AI teams close the gap to their midfield sooner on every level except Legend, where they were already closer. Counter-attacking teams still keep them higher. Part of `close_gaps`.
+  - No extra pace or ratings.
 - **1.11.2** HumanAI 2.43.1, DefensiveAI 2.27, KeeperAI 2.11. No new settings, your ini stays as it is.
   - Fixed: early avoiding could crash the game if a player's data wasn't loaded (`go_around_early`, new in 1.11.1).
 - **1.11.1** HumanAI 2.43, DefensiveAI 2.27, KeeperAI 2.11. If you keep your ini, your values stay and the new functions are off until you add their lines, see INSTALL.txt. Tuned in simulations.
@@ -89,6 +95,9 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: ran in one full match without a module error.*
 
+- **1.0.5** Tuned in simulations. When you double tap sprint, good dribblers keep the ball closer. Both teams. If you keep your ini, it is off until you add the line, see INSTALL.txt: `short_burst_touch`.
+  - While dribbling, from standing or running into a sprint: up to dribbling 70 as in the original, 12 percent shorter at 80, 25 percent shorter from 90.
+  - On the first touch from a run: 2.5 instead of 3 metres at 80, 2 metres from 90. With the base values the first touch into a sprint could go 4 metres ahead, now it is 3 at most.
 - **1.0.4** Tuned in simulations. After a fall or a slide a player cannot stumble or fall again for 0.75 seconds, not even from a hard hit. After a stumble he cannot stumble again right away, but a hard hit still brings him down. Both teams, also the player you control. He can still lose the ball: `steady_after_fall`. If you keep your ini, it is off until you add the line, see INSTALL.txt.
 - **1.0.3** Tuned in simulations. Some animation packs hold a player until the very end of a standing tackle. Whoever played the ball can now move again sooner, at least 0.2 seconds after touching it. Both teams, also the player you control. Slides and missed tackles are unchanged, and with the original animations nothing changes: `tackle_recovery`.
 - **1.0.2** Everything is on by default now: `pace`, `acceleration`, `true_form`, `close_control`, `lt_feints`, `play_on`, `direct_stick`. If you keep your ini, your values stay.
@@ -101,6 +110,10 @@ Known issue: the AI still plays very few high crosses.
 
 *Test status: 28 free kicks in training with 2.25: the four positions, laces, topspin and the earlier wall worked, under the wall 1 of 4 got through with the earlier wall on. With 2.26, 3 of 3 free kicks with the outside of the foot still flew like a normal shot. The module ran in one full match without an error.*
 
+- **2.31** Normal passes, shots and headers are 5 percent slower for both teams. Tuned in simulations. If you keep your ini, it is off until you add the two lines, see INSTALL.txt: `slower_ball`, `ball_speed`.
+  - The ball flies and rolls on the same path and just as far. A flat 20 metre pass at 65 km/h takes 2.20 instead of 2.09 seconds.
+  - Passes arrive a little later, so they get cut out a bit more often. `ball_speed = 1.0` is the original.
+  - Driven passes, power shots, chips, trivelas, free kicks, corners and penalties keep their pace.
 - **2.30** Free kicks. Tuned in simulations.
   - Fixed: a free kick with very little power (below about 72 km/h) got turned into a high lob so that it still reached the goal. Now it stays the game's own kick, without any change from us. That also works with your old ini.
   - Fixed: the knuckleball free kick hopped up when it touched the ground, by up to 70 cm.

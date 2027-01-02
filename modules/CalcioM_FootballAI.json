@@ -2,17 +2,17 @@
  "format": 1,
  "id": "calciom-football-ai",
  "name": "CalcioM Football AI",
- "version": "1.11.2",
+ "version": "1.12.0",
  "text": "AI players pass, shoot, move and defend with human choices and mistakes. Goalkeepers play by their ratings.",
  "license": "free, base values by SLKing",
  "parts": [
   {
    "name": "HumanAI",
-   "version": "2.43.1"
+   "version": "2.44"
   },
   {
    "name": "DefensiveAI",
-   "version": "2.27"
+   "version": "2.28"
   },
   {
    "name": "KeeperAI",
@@ -89,14 +89,14 @@
   },
   {
    "path": "modules/CalcioM_FootballAI.ini",
-   "size": 38738,
-   "sha256": "613e37a4e3d5bae083e329392d970452ab69b6bf303dae205dd538b46050450e",
+   "size": 39449,
+   "sha256": "ecf293560b813fa8206fed528904f374e399af0e098e8904dfd2b071236784a3",
    "keep_user_values": true
   },
   {
    "path": "modules/CalcioM_FootballAI.lua",
-   "size": 583103,
-   "sha256": "7b8f91913623f0afe54012d58f7975a342b794e0357e011885f4568bd0fa8039",
+   "size": 593260,
+   "sha256": "7c58c47c171c163db5fed9c7745a46b341a41c0270e23fb3839ef2e1c86f48e0",
    "keep_user_values": false
   }
  ],
@@ -107,6 +107,10 @@
   },
   {
    "address": "0x1405025de",
+   "length": 5
+  },
+  {
+   "address": "0x140534ee9",
    "length": 5
   },
   {
@@ -998,6 +1002,15 @@
   },
   {
    "section": "HumanAI",
+   "key": "duels_up_front",
+   "type": "switch",
+   "default": 1,
+   "name": "More one on ones up front",
+   "text": "Wingers, number tens and strikers take on their man more often in the opponent's half if nobody covers him. Getting past him is as hard as before.",
+   "restart": false
+  },
+  {
+   "section": "HumanAI",
    "key": "angled_duels",
    "type": "switch",
    "default": 1,
@@ -1728,6 +1741,15 @@
    "default": 1,
    "name": "Close the gaps",
    "text": "Strikers and number tens of AI teams drop back a little without the ball when the gap to their midfield gets too big.",
+   "restart": false
+  },
+  {
+   "section": "DefensiveAI",
+   "key": "corner_marking",
+   "type": "switch",
+   "default": 1,
+   "name": "Man marking at corners",
+   "text": "The best header of the ball marks the most dangerous one and stays with him. Both teams, never the player you control.",
    "restart": false
   },
   {

@@ -2,13 +2,13 @@
  "format": 1,
  "id": "calciom-passing-shooting",
  "name": "CalcioM Passing, Shooting & Set Pieces",
- "version": "2.30",
+ "version": "2.31",
  "text": "Driven passes, trivelas, chips, power shots and free kicks, corners and penalties with your own choice of technique.",
  "license": "free",
  "parts": [
   {
    "name": "PassingShooting",
-   "version": "2.30"
+   "version": "2.31"
   }
  ],
  "requires": {
@@ -26,14 +26,14 @@
  "files": [
   {
    "path": "modules/calciom_pass_schuss.ini",
-   "size": 12676,
-   "sha256": "6ca93936cd337d51336f6d9112d1d761ecffae58a9d101c16c00ff2855a6c394",
+   "size": 12931,
+   "sha256": "fc42099029fbf5120dc3d923213745e63781ddcf67c19ef88b1c6a4f6bf2619e",
    "keep_user_values": true
   },
   {
    "path": "modules/calciom_pass_schuss.lua",
-   "size": 172997,
-   "sha256": "9d67c19f266e6faddd1f0d637d1b374381007e2640cd2665ce4bff7d3f5edda5",
+   "size": 173427,
+   "sha256": "c1f2df1cd7a072aa7289ba3e5714e468295093346ed8cb8e47905beb36389ce4",
    "keep_user_values": false
   }
  ],
@@ -131,6 +131,27 @@
    "text": "Switches the whole module on or off.",
    "restart": false,
    "confirmed": true
+  },
+  {
+   "section": "",
+   "key": "slower_ball",
+   "type": "switch",
+   "default": 1,
+   "name": "Slower ball",
+   "text": "Normal passes, shots and headers are a little slower for both teams. Same path and distance.",
+   "restart": false
+  },
+  {
+   "section": "",
+   "key": "ball_speed",
+   "type": "slider",
+   "default": 0.95,
+   "name": "Ball speed",
+   "text": "1 is the original pace.",
+   "restart": false,
+   "min": 0.85,
+   "max": 1,
+   "step": 0.01
   },
   {
    "section": "",
